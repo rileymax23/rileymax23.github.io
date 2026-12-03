@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riley Williams | Finance Portfolio</title>
+<meta name="description" content="Finance projects with video walkthroughs: financial modeling, valuation, forecasting and strategy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Olive Garden palette */
+    --parchment:#F1EADB; --sand:#D6C8AE; --olive:#BCC5A2; --sage:#8A8E74; --bark:#6A5F4C; --olivewood:#2C2F22;
+    --paper:var(--parchment); --card:#FAF7EF; --ink:var(--olivewood); --muted:var(--bark);
+    --line:#DCD2BD; --accent:#5E6B48; --accent-soft:#E4E8D5;
+    --serif:"Newsreader",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(241,234,219,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  .brand{font-family:var(--serif);font-size:20px;font-weight:600;text-decoration:none}
+  nav ul{display:flex;gap:28px;list-style:none;font-size:14px}
+  nav ul a{text-decoration:none;color:var(--muted)}
+  nav ul a:hover{color:var(--ink)}
+
+  /* hero */
+  header.hero{padding:96px 0 72px;border-bottom:1px solid var(--line)}
+  .eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,68px);line-height:1.05;letter-spacing:-.02em;max-width:14ch}
+  .lede{margin-top:24px;max-width:58ch;font-size:18px;color:var(--muted)}
+  .cta{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:6px;font-weight:500;font-size:15px;text-decoration:none;border:1px solid var(--ink);transition:.15s}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:var(--accent);border-color:var(--accent);color:var(--parchment)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+  .hero-grid{display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:center}
+  .headshot{position:relative;width:300px;aspect-ratio:4/5}
+  .headshot::before{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid var(--sage);border-radius:10px}
+  .headshot img,.headshot .ph{position:relative;width:100%;height:100%;object-fit:cover;border-radius:10px;display:block;background:var(--sand)}
+  .headshot .ph{display:none;place-items:center;text-align:center;font:500 12px/1.6 var(--mono);color:var(--bark);letter-spacing:.08em}
+  .headshot .ph b{display:block;font:400 64px/1 var(--serif);color:var(--olivewood);letter-spacing:0;margin-bottom:12px}
+  .headshot.missing img{display:none}
+  .headshot.missing .ph{display:grid}
+  .stats{margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+  .stat{background:var(--paper);padding:20px 22px}
+  .stat b{display:block;font:500 13px var(--mono);color:var(--accent);margin-bottom:4px}
+  .stat span{font-size:14px;color:var(--muted)}
+
+  /* sections */
+  section{padding:88px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+  h2{font-family:var(--serif);font-weight:400;font-size:40px;letter-spacing:-.01em}
+  .sec-head p{color:var(--muted);max-width:44ch;font-size:15px}
+
+  /* filters */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+  .chip{font:500 12px var(--mono);padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:transparent;cursor:pointer;color:var(--muted)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+  /* project cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s, box-shadow .2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(44,47,34,.35)}
+  .thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#2C2F22,#5E6B48);cursor:pointer;border:0;width:100%;display:block;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;opacity:.75;transition:.2s}
+  .thumb:hover img{opacity:.9}
+  .thumb .num{position:absolute;left:18px;top:14px;font:500 12px var(--mono);color:var(--olive);letter-spacing:.1em}
+  .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(241,234,219,.95);display:grid;place-items:center;transition:.2s}
+  .thumb:hover .play{transform:scale(1.08);background:#fff}
+  .play svg{margin-left:4px}
+  .thumb .soon{position:absolute;inset:auto 0 16px;text-align:center;font:500 12px var(--mono);color:var(--olive);letter-spacing:.08em}
+  .thumb.disabled{cursor:default}
+  .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .meta{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .card h3{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.2}
+  .card p{font-size:15px;color:var(--muted)}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font:500 11px var(--mono);background:var(--accent-soft);color:var(--accent);padding:4px 8px;border-radius:4px}
+  .links{margin-top:auto;padding-top:8px;display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:500}
+  .links a{text-decoration:none;border-bottom:1px solid var(--line)}
+  .links a:hover{border-color:var(--accent);color:var(--accent)}
+  .findings{list-style:none;font-size:14px;display:grid;gap:6px;border-top:1px dashed var(--line);padding-top:12px}
+  .findings li{padding-left:16px;position:relative}
+  .findings li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:2px;background:var(--accent)}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.2fr 1fr;gap:56px}
+  .about p{margin-bottom:16px;font-size:17px}
+  .skills h4{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .skills .tags{margin-bottom:24px}
+  .skills .tag{background:transparent;border:1px solid var(--sand);color:var(--ink);font-size:12px;padding:6px 10px}
+
+  /* contact */
+  .contact{text-align:center}
+  .contact h2{font-size:clamp(34px,5vw,52px)}
+  .contact p{color:var(--muted);margin:14px auto 30px;max-width:46ch}
+  .contact .cta{justify-content:center}
+  footer{padding:28px 0;font:12px var(--mono);color:var(--muted);text-align:center}
+
+  /* video modal */
+  dialog{border:0;padding:0;background:transparent;width:min(1000px,94vw);max-width:none}
+  dialog::backdrop{background:rgba(30,32,23,.88)}
+  .modal-inner{background:#000;border-radius:10px;overflow:hidden}
+  .modal-video{aspect-ratio:16/9;width:100%}
+  .modal-video iframe{width:100%;height:100%;border:0;display:block}
+  .modal-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--ink);color:var(--paper);font-size:14px}
+  .close{background:none;border:1px solid rgba(241,234,219,.4);color:var(--paper);border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit}
+
+  @media (max-width:760px){
+    nav ul{gap:16px} nav ul li.hide-sm{display:none}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .headshot{width:200px;order:-1}
+    .about{grid-template-columns:1fr;gap:32px}
+    header.hero{padding:64px 0 48px} section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top" id="brandName">Riley Williams</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li class="hide-sm"><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+    <div>
+    <div class="eyebrow">Finance Portfolio · Austin, TX</div>
+    <h1>Financial models, explained on camera.</h1>
+    <p class="lede">I'm a finance graduate (BBA, Texas State University) with hands-on experience in mortgage lending. Each project below includes the model or deck plus a short video where I walk through the assumptions, the build and what the results mean.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">View projects ↓</a>
+      <a class="btn ghost" href="files/resume.pdf" target="_blank" rel="noopener">Download resume</a>
+    </div>
+    </div>
+    <!-- HEADSHOT: save your photo as files/headshot.jpg (portrait, about 800x1000 px) -->
+    <div class="headshot" id="headshot">
+      <img src="files/headshot.jpg" alt="Headshot of Riley Williams" onerror="this.parentElement.classList.add('missing')">
+      <div class="ph"><div><b>RW</b>ADD PHOTO<br>files/headshot.jpg</div></div>
+    </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>FP&amp;A focus</b><span>Forecasting, budgeting, P&amp;L analysis</span></div>
+      <div class="stat"><b>Valuation</b><span>DCF, free cash flow, scenario models</span></div>
+      <div class="stat"><b>Lending</b><span>VA, FHA and conventional loan experience</span></div>
+      <div class="stat"><b>Tools</b><span>Excel, regression, Monte Carlo</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Projects</h2>
+      <p>Click any thumbnail to watch the walkthrough. Models and decks are linked under each project.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2 style="margin-bottom:24px">About</h2>
+      <p>I started in mortgage lending as an administrative assistant, moved into loan processing, and now work as a Loan Originator Associate. Day to day that means reading financial statements, judging credit risk and working to agency guidelines.</p>
+      <p>I'm aiming for FP&amp;A work, ideally at a cleantech company, where I can turn operating data into forecasts and decisions.</p>
+    </div>
+    <div class="skills">
+      <h4>Modeling &amp; analysis</h4>
+      <div class="tags"><span class="tag">3-statement models</span><span class="tag">DCF</span><span class="tag">FCF forecasting</span><span class="tag">Regression</span><span class="tag">Monte Carlo</span><span class="tag">Backtesting</span></div>
+      <h4>Strategy</h4>
+      <div class="tags"><span class="tag">Porter's Five Forces</span><span class="tag">Value chain</span><span class="tag">BCG / GE matrix</span></div>
+      <h4>Tools</h4>
+      <div class="tags"><span class="tag">Excel</span><span class="tag">PowerPoint</span><span class="tag">Loan origination systems</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let's talk.</h2>
+    <p>I'm open to analyst roles in FP&amp;A, energy and banking. The quickest way to reach me is email.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:rmaxwilliams04@gmail.com">rmaxwilliams04@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/rmaxw04" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Riley Williams</footer>
+
+<dialog id="modal" aria-label="Project walkthrough video">
+  <div class="modal-inner">
+    <div class="modal-video" id="modalVideo"></div>
+    <div class="modal-bar"><span id="modalTitle"></span><button class="close" id="closeBtn">Close ✕</button></div>
+  </div>
+</dialog>
+
+<script>
+/* ==========================================================
+   EDIT YOUR PROJECTS HERE. This is the only part you need to
+   touch to add, remove or reorder projects.
+   video: a YouTube link (unlisted works), a Loom share link,
+          or "" if the walkthrough isn't recorded yet.
+   links: label + URL. Put files in the /files folder and link
+          them as "files/name.xlsx".
+   ========================================================== */
+const PROJECTS = [
+  {
+    title: "Ecolab Valuation & Forecast Model",
+    meta: "Corporate finance · 2026",
+    category: "Valuation",
+    summary: "Built projected P&L statements and a free-cash-flow forecast for Ecolab, then valued the company with a discounted cash flow model.",
+    findings: [
+      "[Your implied share price vs. market price]",
+      "[Key driver: e.g. revenue growth or margin assumption]",
+      "[What the sensitivity table showed]"
+    ],
+    tags: ["DCF", "FCF", "Forecasting", "Excel"],
+    video: "",
+    links: [
+      { label: "Excel model", url: "files/ecolab-model.xlsx" },
+      { label: "Summary (PDF)", url: "files/ecolab-summary.pdf" }
+    ]
+  },
+  {
+    title: "Samsung Strategic Analysis",
+    meta: "Strategic management · 2026",
+    category: "Strategy",
+    summary: "Group analysis of Samsung's competitive position using Five Forces, the value chain and BCG portfolio analysis, ending in recommendations for management.",
+    findings: [
+      "[Strongest competitive force you identified]",
+      "[Which business units were Stars vs. Cash Cows]",
+      "[Your main recommendation]"
+    ],
+    tags: ["Porter's Five Forces", "BCG", "Value chain"],
+    video: "",
+    links: [
+      { label: "Deck (PDF)", url: "files/samsung-deck.pdf" }
+    ]
+  },
+  {
+    title: "Pricing Efficiency of Long-Shot Odds",
+    meta: "Market efficiency study · 2026",
+    category: "Quantitative",
+    summary: "Tested whether heavy underdogs (+200 or longer) win more often than their implied probability suggests, using regression and an out-of-sample flat-stake backtest. I handled data verification and the regression.",
+    findings: [
+      "[Implied vs. actual win rate]",
+      "[Regression result and significance]",
+      "[Backtest return / Monte Carlo range]"
+    ],
+    tags: ["Regression", "Backtesting", "Monte Carlo"],
+    video: "",
+    links: [
+      { label: "Deck (PDF)", url: "files/market-efficiency-deck.pdf" }
+    ]
+  }
+];
+
+/* ---------- rendering (no need to edit below) ---------- */
+function embedUrl(url){
+  if(!url) return null;
+  try{
+    const u = new URL(url);
+    if(u.hostname.includes("youtu.be")) return {src:`https://www.youtube-nocookie.com/embed/${u.pathname.slice(1)}?autoplay=1&rel=0`, yt:u.pathname.slice(1)};
+    if(u.hostname.includes("youtube.com")){
+      const id = u.searchParams.get("v") || u.pathname.split("/").pop();
+      return {src:`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`, yt:id};
+    }
+    if(u.hostname.includes("loom.com")){
+      const id = u.pathname.split("/").pop();
+      return {src:`https://www.loom.com/embed/${id}?autoplay=1`};
+    }
+    return {src:url};
+  }catch(e){ return null; }
+}
+
+const grid = document.getElementById("grid");
+const filters = document.getElementById("filters");
+const modal = document.getElementById("modal");
+const modalVideo = document.getElementById("modalVideo");
+let active = "All";
+
+const playIcon = `<svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#2C2F22"/></svg>`;
+
+function render(){
+  grid.innerHTML = "";
+  PROJECTS.filter(p => active==="All" || p.category===active).forEach((p,i) => {
+    const v = embedUrl(p.video);
+    const thumbImg = v && v.yt ? `<img src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt="" loading="lazy">` : "";
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `
+      <button class="thumb ${v ? "" : "disabled"}" ${v ? "" : "disabled"} aria-label="${v ? "Play walkthrough: "+p.title : "Walkthrough coming soon"}">
+        ${thumbImg}
+        <span class="num">${String(PROJECTS.indexOf(p)+1).padStart(2,"0")} / ${p.category.toUpperCase()}</span>
+        ${v ? `<span class="play">${playIcon}</span>` : `<span class="soon">WALKTHROUGH COMING SOON</span>`}
+      </button>
+      <div class="body">
+        <div class="meta">${p.meta}</div>
+        <h3>${p.title}</h3>
+        <p>${p.summary}</p>
+        ${p.findings && p.findings.length ? `<ul class="findings">${p.findings.map(f=>`<li>${f}</li>`).join("")}</ul>` : ""}
+        <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+        <div class="links">${p.links.map(l=>`<a href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}</div>
+      </div>`;
+    if(v) card.querySelector(".thumb").addEventListener("click", () => openVideo(v.src, p.title));
+    grid.appendChild(card);
+  });
+}
+
+function renderFilters(){
+  const cats = ["All", ...new Set(PROJECTS.map(p=>p.category))];
+  filters.innerHTML = cats.map(c=>`<button class="chip" aria-pressed="${c===active}">${c}</button>`).join("");
+  filters.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => { active = b.textContent; renderFilters(); render(); }));
+}
+
+function openVideo(src, title){
+  modalVideo.innerHTML = `<iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${title}"></iframe>`;
+  document.getElementById("modalTitle").textContent = title;
+  modal.showModal();
+}
+function closeVideo(){ modal.close(); }
+modal.addEventListener("close", () => { modalVideo.innerHTML = ""; });
+modal.addEventListener("click", e => { if(e.target === modal) closeVideo(); });
+document.getElementById("closeBtn").addEventListener("click", closeVideo);
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+renderFilters();
+render();
+</script>
+</body>
+</html>
