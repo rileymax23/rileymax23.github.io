@@ -124,7 +124,7 @@ const PROJECTS = [
    ===================================================================== */
 const UPCOMING = {
   title: "Next up: Austin Transit Series",
-  when: "Planned · 2027",
+  when: "Planned for 2027",
   intro: "A second series applying the same FP&A toolkit to public transit: capital decisions, operating costs and long-term funding.",
   projects: [
     {
