@@ -33,7 +33,7 @@ const PROJECTS = [
     id: "clean-energy-risk-return",
     title: "Clean Energy Stocks: Risk vs. Return",
     category: "01 · Market",
-    year: "Winter 2026–27",
+    year: "Dec 2026",
     role: "Solo build",
     deliverables: "SQL database, Python notebook, Power BI page, video",
     status: "In progress",
@@ -53,7 +53,7 @@ const PROJECTS = [
     id: "canadian-solar-valuation",
     title: "Canadian Solar (NASDAQ: CSIQ) DCF & Sum-of-the-Parts",
     category: "02 · Company",
-    year: "Winter 2026–27",
+    year: "Dec 2026",
     role: "Solo build",
     deliverables: "Excel valuation model, one-page summary, video",
     status: "In progress",
@@ -73,7 +73,7 @@ const PROJECTS = [
     id: "solar-storage-fpa",
     title: "Texas Solar + Storage Operator: Budget, Close & Reforecast",
     category: "03 · Operations",
-    year: "Winter 2026–27",
+    year: "Jan 2027",
     role: "Solo build",
     deliverables: "Excel budget & forecast model, Power BI dashboard, video",
     status: "In progress",
@@ -93,7 +93,7 @@ const PROJECTS = [
     id: "capstone-memo",
     title: "Capstone: Investment Committee Memo & Deck",
     category: "Capstone",
-    year: "Winter 2026–27",
+    year: "Jan 2027",
     role: "Solo build",
     deliverables: "One-page memo, 10-slide deck, 5-minute video",
     status: "In progress",
@@ -308,6 +308,22 @@ function secrets() {
   }));
 }
 
+/* ---------- ticker: repeat the set so it fills any screen and loops seamlessly ---------- */
+function ticker() {
+  const track = $(".ticker-track"); if (!track) return;
+  const set = $(".ticker-set", track);
+  const build = () => {
+    $$(".ticker-set", track).slice(1).forEach(n => n.remove());
+    const w = set.getBoundingClientRect().width || 1;
+    const perHalf = Math.max(1, Math.ceil(window.innerWidth / w) + 1);   // one half must cover the screen
+    for (let i = 1; i < perHalf * 2; i++) track.appendChild(set.cloneNode(true));
+    track.style.setProperty("--tick-dur", (w * perHalf / 60).toFixed(1) + "s"); // ~60px per second
+  };
+  build();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+  let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(build, 200); });
+}
+
 /* ---------- home page ---------- */
 function initHome() {
   const box = $("#featured"); if (!box) return;
@@ -425,7 +441,7 @@ function initConnect() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  fillConfig(); headshots(); secrets(); clock(); pixels(); copyButtons();
+  fillConfig(); headshots(); secrets(); ticker(); clock(); pixels(); copyButtons();
   initHome(); initProjects(); initConnect();
   shortcuts();
   const y = $("#yr"); if (y) y.textContent = new Date().getFullYear();
