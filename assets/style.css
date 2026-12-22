@@ -354,7 +354,8 @@ form{padding:22px;background:var(--deep);border:1px solid var(--hair)}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
-/* keep the ticker scrolling even when the device asks for less motion (owner's choice) */
+/* keep the ticker scrolling and the status dot blinking even when the device asks for less motion (owner's choice) */
 @media (prefers-reduced-motion:reduce){
   .ticker-track{animation:scroll var(--tick-dur,40s) linear infinite!important}
+  .live::before{animation:blink 1.6s steps(2) infinite!important}
 }
