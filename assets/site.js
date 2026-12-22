@@ -176,17 +176,6 @@ const SCHOOL = [
       { type: "XLSX", label: "DCF model", url: "files/ecolab-dcf-model.xlsx" },
       { type: "PDF",  label: "Valuation write-up", url: "files/ecolab-valuation-writeup.pdf" }
     ]
-  },
-  {
-    title: "[Company] Valuation",
-    course: "FIN 3316 Financial Information Technologies · Fall 2025",
-    role: "[Solo build / team and your part]",
-    summary: "[One or two sentences on what you valued, how, and the question it answered.]",
-    results: "[Your key result]",
-    tools: ["Excel", "DCF", "Valuation"],
-    files: [
-      { type: "XLSX", label: "DCF model", url: "" }
-    ]
   }
 ];
 
