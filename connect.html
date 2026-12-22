@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/site.js" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=202612221646">
+<script src="assets/site.js?v=202612221646" defer></script>
 </head>
 <body class="dark">
 <header class="hud">
@@ -99,7 +99,7 @@
         </div>
         <div class="field"><label for="f-sub">Subject</label><input id="f-sub" name="subject" placeholder="Analyst role at ..."></div>
         <div class="field"><label for="f-msg">Message *</label><textarea id="f-msg" name="message" required></textarea></div>
-        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="checkbox" name="botcheck" class="hp" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn lit" type="submit" style="width:100%;justify-content:space-between">Send message <span>→</span></button>
         <p class="note" id="f-status" role="status" aria-live="polite">Sends from this site. I reply to the email you enter.</p>
       </form>
