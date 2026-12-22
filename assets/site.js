@@ -168,12 +168,13 @@ const SCHOOL = [
   {
     title: "Ecolab Inc. Valuation & Forecast Model",
     course: "FIN 3313 Financial Management · Fall 2025",
-    role: "[Solo build / team and your part]",
-    summary: "Built a multi-variable Excel model forecasting Ecolab's revenue, cost drivers and margins, with projected P&L statements, free cash flow and a DCF valuation.",
-    results: "[Your implied share price vs. the market price]",
-    tools: ["Excel", "DCF", "FCF forecasting", "P&L projections"],
+    role: "Solo build",
+    summary: "Forecast Ecolab's financial statements through 2029 and valued the company four ways: a DCF with perpetuity growth, a DCF with an exit multiple, EV/EBITDA and P/E comps against Dover, Xylem and STERIS. The 8.4% WACC uses a beta of 1.11 from my own CAPM regression of five years of monthly returns.",
+    results: "Overvalued: the $256.13 share price was well above all four estimates ($113 to $175 per share). Holding the market price, the model implies 6.1% long-term growth, versus about 2% from fundamentals",
+    tools: ["Excel", "DCF", "WACC / CAPM", "Regression", "Trading comps", "3-statement forecast"],
     files: [
-      { type: "XLSX", label: "DCF model", url: "" }
+      { type: "XLSX", label: "DCF model", url: "files/ecolab-dcf-model.xlsx" },
+      { type: "PDF",  label: "Valuation write-up", url: "files/ecolab-valuation-writeup.pdf" }
     ]
   },
   {
