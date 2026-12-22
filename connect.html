@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect | {name}</title>
+<meta name="description" content="Finance portfolio: financial modeling, valuation, forecasting and strategy projects with video walkthroughs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body class="dark">
+<header class="hud">
+  <div class="wrap">
+    <a class="mark" href="index.html"><i data-cfg="initials">MW</i><span data-cfg="name">Max Williams</span></a>
+    <nav class="tabs" aria-label="Main"><a class="tab" href="index.html"><em>01</em>Home</a><a class="tab" href="projects.html"><em>02</em>Projects</a><a class="tab" href="connect.html" aria-current="page"><em>03</em>Connect</a></nav>
+    <div class="hud-meta"><span class="live" data-cfg="status">Open to work</span><span class="hide-md" data-cfg="location">Austin, TX</span><span id="clock" class="hide-md"></span></div>
+  </div>
+</header>
+
+<main>
+<section class="page-head">
+  <div class="wrap">
+    <div><div class="label" style="margin-bottom:14px">Recruiters, hiring managers, classmates</div><h1>Conn<em>e</em>ct</h1></div>
+    <span class="live label" data-cfg="status">Open to work</span>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="connect">
+    <div>
+      <div class="col-label label"><span>Channels</span><span>Fastest first</span></div>
+
+      <div class="channel">
+        <span class="ico">@</span>
+        <a data-href="email"><span class="k">Email</span><span class="v" data-cfg="email"></span></a>
+        <button class="btn lit sm" data-copy="email">Copy</button>
+      </div>
+
+      <a class="channel" data-href="linkedin" target="_blank" rel="noopener">
+        <span class="ico">in</span>
+        <span><span class="k">LinkedIn</span><span class="v">View profile</span></span>
+        <span class="go">OPEN ↗</span>
+      </a>
+
+      <a class="channel" data-href="resume" target="_blank" rel="noopener">
+        <span class="ico">CV</span>
+        <span><span class="k">Resume</span><span class="v">Download PDF</span></span>
+        <span class="go">PDF ↓</span>
+      </a>
+
+      <div data-optional>
+        <a class="channel" data-href="phone">
+          <span class="ico">#</span>
+          <span><span class="k">Phone</span><span class="v" data-cfg="phone"></span></span>
+          <span class="go">CALL</span>
+        </a>
+      </div>
+
+      <div data-optional>
+        <a class="channel" data-href="github" target="_blank" rel="noopener">
+          <span class="ico">GH</span>
+          <span><span class="k">GitHub</span><span class="v">View repositories</span></span>
+          <span class="go">OPEN ↗</span>
+        </a>
+      </div>
+
+      <div class="spec avail">
+        <div class="col-label label" style="margin-bottom:6px"><span>Availability</span></div>
+        <div class="spec-row"><span>Status</span><b data-cfg="status">Open to work</b></div>
+        <div class="spec-row"><span>Roles</span><b>FP&amp;A · Financial analyst · Energy · Banking</b></div>
+        <div class="spec-row"><span>Location</span><b><span data-cfg="location">Austin, TX</span> · hybrid or on-site</b></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="col-label label"><span>Send a message</span><span>Opens your email</span></div>
+      <form id="compose">
+        <div class="two">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" required></div>
+          <div class="field"><label for="f-co">Company</label><input id="f-co" name="company"></div>
+        </div>
+        <div class="field"><label for="f-sub">Subject</label><input id="f-sub" name="subject" placeholder="Analyst role at ..."></div>
+        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
+        <button class="btn lit" type="submit" style="width:100%;justify-content:space-between">Send message <span>→</span></button>
+        <p class="note">This opens your email app with the message filled in. Nothing is stored on this site.</p>
+      </form>
+    </div>
+  </div>
+</div>
+</main>
+<footer><div class="wrap"><span>&copy; <span id="yr"></span> <span data-cfg="name">Max Williams</span></span><span>Finance portfolio</span></div></footer>
+</body>
+</html>

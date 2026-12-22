@@ -1,60 +1,40 @@
-# Finance Portfolio: setup guide
-
-A single-page portfolio site. It has no build step, so it runs on GitHub Pages as is.
-
-## Folder layout
+# Finance Portfolio (3 pages)
 
 ```
-index.html        <- the whole site
-files/            <- put your resume, Excel models and PDF decks here
-  resume.pdf
-  ecolab-model.xlsx
-  ...
+index.html       Home: the at-a-glance page for recruiters
+projects.html    Projects with video walkthroughs and files
+connect.html     Contact channels and a message form
+assets/
+  site.js        <- YOUR INFO AND PROJECTS LIVE HERE
+  style.css      colors, fonts, layout
+files/           resume.pdf, headshot.jpg, models, decks
 ```
 
-## 1. Edit your content
+## Edit your info (one file)
+Open `assets/site.js`.
+- **CONFIG** (top): name, email, LinkedIn, phone (optional), GitHub (optional), status. Every page updates from this.
+- **PROJECTS**: one block per project. Paste a YouTube (unlisted) or Loom link into `video`. Replace the [bracketed] findings with your results. List your files under `files`.
 
-Open `index.html` and search for `EDIT YOUR PROJECTS HERE`. Each project is one block:
+Then, in `index.html`, fill in the [bracketed] experience details and your start date. Do the same for the start date in `connect.html`.
 
-- `video`: paste a YouTube link (unlisted is fine) or a Loom share link. Leave it as `""` and the card shows "Walkthrough coming soon".
-- `findings`: replace the bracketed placeholders with your actual results.
-- `links`: point these at files you've put in `files/`.
+## Add files
+Put these in `files/`: `resume.pdf`, `headshot.jpg` (portrait, about 800×1000), and every model or deck you listed in PROJECTS.
 
-Also update your email, LinkedIn URL and name. Search the file for `you@example.com`, `your-profile` and `Riley Williams`.
+## Change colors
+The six palette colors are at the top of `assets/style.css`.
 
-## 2. Record the walkthroughs
+## Keyboard shortcuts (home page)
+R resume · L LinkedIn · E email · P projects · C connect. On the projects page, the ← → arrow keys switch projects.
 
-- **Length:** 2–4 minutes each. Recruiters rarely watch past that.
-- **Structure:** the question (15 sec), the approach and key assumptions (1 min), a walk through the model on screen (1–2 min), the result and what you'd do next (30 sec).
-- **Tools:** Loom (free, records screen + webcam, gives a share link) or OBS. Upload to YouTube as **Unlisted**.
-- **Don't put video files in the repo.** GitHub blocks files over 100 MB, and Pages isn't built to stream video. Embedding from YouTube or Loom is faster and free.
+## Publish
+Upload everything (keep the folder structure) to your `<username>.github.io` repository. Then go to Settings → Pages and choose Deploy from a branch → main → / (root). The custom-domain steps are the same as before.
 
-## 3. Publish on GitHub Pages
 
-1. Create a GitHub account if you don't have one.
-2. Create a new **public** repository named `<your-username>.github.io`. That name makes it your main site.
-3. Upload `index.html` and the `files/` folder (Add file → Upload files → Commit).
-4. Go to **Settings → Pages**. Under "Build and deployment", pick **Deploy from a branch**, then `main` and `/ (root)`, and click Save.
-5. In a minute or two the site is live at `https://<your-username>.github.io`.
+## Hidden page
+Click these three spots on the home page, in any order, to unlock `dd.html` (the retro "Tulip Sweeper" page):
+1. the **+** crosshair in the top-left corner of the hero,
+2. the **+** crosshair in the top-right corner,
+3. the small **01** on the Spec sheet panel.
 
-## 4. Add your custom domain
+After that, the browser remembers that the page is unlocked. Visiting `dd.html` directly without unlocking shows an "Access denied" screen. Search engines are told not to list the page.
 
-1. Buy a domain (about $10–15/year at Cloudflare, Namecheap, Porkbun or Squarespace Domains). Something like `rileywilliams.com` or `rileywilliamsfinance.com`.
-2. In GitHub, go to **Settings → Pages → Custom domain**, enter `yourname.com` and click Save. GitHub adds a `CNAME` file to your repo; don't delete it.
-3. At your domain registrar's DNS settings, add:
-
-   | Type  | Host/Name | Value                        |
-   |-------|-----------|------------------------------|
-   | A     | @         | 185.199.108.153              |
-   | A     | @         | 185.199.109.153              |
-   | A     | @         | 185.199.110.153              |
-   | A     | @         | 185.199.111.153              |
-   | CNAME | www       | `<your-username>.github.io`  |
-
-   Delete any default "parking" A records the registrar created.
-4. Wait for DNS to update (often under an hour, up to 24), then tick **Enforce HTTPS** in Settings → Pages.
-5. Optional but recommended: verify the domain under your GitHub profile **Settings → Pages**. This stops anyone else from claiming it.
-
-## 5. Update the site later
-
-Edit `index.html` on github.com (click the file, then the pencil icon) and commit. The live site updates in about a minute.

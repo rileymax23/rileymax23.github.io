@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | {name}</title>
+<meta name="description" content="Finance portfolio: financial modeling, valuation, forecasting and strategy projects with video walkthroughs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body class="dark">
+<header class="hud">
+  <div class="wrap">
+    <a class="mark" href="index.html"><i data-cfg="initials">MW</i><span data-cfg="name">Max Williams</span></a>
+    <nav class="tabs" aria-label="Main"><a class="tab" href="index.html"><em>01</em>Home</a><a class="tab" href="projects.html" aria-current="page"><em>02</em>Projects</a><a class="tab" href="connect.html"><em>03</em>Connect</a></nav>
+    <div class="hud-meta"><span class="live" data-cfg="status">Open to work</span><span class="hide-md" data-cfg="location">Austin, TX</span><span id="clock" class="hide-md"></span></div>
+  </div>
+</header>
+
+<main>
+<section class="page-head">
+  <div class="wrap">
+    <div><div class="label" style="margin-bottom:14px">Models · decks · video walkthroughs</div><h1>Proj<em>e</em>cts</h1></div>
+    <div class="counter"><span id="pcur">01</span><small> / <span id="ptotal">03</span></small></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="series">
+    <span class="label series-q">One question: is Texas clean energy worth investing in, and how would a company run it?</span>
+    <ol class="series-steps">
+      <li><b>01 Market</b><span>Risk vs. return → beta</span></li>
+      <li><b>02 Company</b><span>Valuation → WACC</span></li>
+      <li><b>03 Operations</b><span>Budget, close, invest</span></li>
+      <li><b>Capstone</b><span>Investment memo</span></li>
+    </ol>
+  </div>
+  <div class="bay">
+    <aside>
+      <div class="col-label label"><span>Select project</span><span>← →</span></div>
+      <div id="plist"></div>
+      <div class="spec">
+        <div class="col-label label" style="margin-bottom:6px"><span>Details</span></div>
+        <div id="pspec"></div>
+      </div>
+    </aside>
+
+    <div class="center">
+      <div class="col-label label"><span>Walkthrough</span><a id="ytlink" class="yt-link" target="_blank" rel="noopener" hidden>Watch on YouTube ↗</a></div>
+      <div class="stage brackets" id="stage"></div>
+      <div class="detail">
+        <div class="detail-bar">
+          <h2 id="ptitle"></h2>
+          <div class="pager"><button class="btn line sm" id="prev" data-key="arrowleft" aria-label="Previous project">←</button><button class="btn line sm" id="next" data-key="arrowright" aria-label="Next project">→</button></div>
+        </div>
+        <p id="psummary"></p>
+        <ul class="findings" id="pfind"></ul>
+      </div>
+    </div>
+
+    <aside>
+      <div class="side-block">
+        <div class="col-label label"><span>Files</span><span id="pcount"></span></div>
+        <div class="files" id="pfiles"></div>
+      </div>
+      <div class="side-block">
+        <div class="col-label label"><span>Tools used</span></div>
+        <div class="tags" id="ptools"></div>
+      </div>
+      <div class="side-block">
+        <a class="btn lit" href="connect.html" style="width:100%;justify-content:space-between">Ask about this project <span>→</span></a>
+      </div>
+    </aside>
+  </div>
+  <section class="upcoming" id="upcoming"></section>
+</div>
+</main>
+<footer><div class="wrap"><span>&copy; <span id="yr"></span> <span data-cfg="name">Max Williams</span></span><span>Finance portfolio</span></div></footer>
+</body>
+</html>

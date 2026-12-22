@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>~*~ tulip sweeper ~*~</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/y2k.css">
+<script src="assets/dd.js" defer></script>
+<script src="assets/y2k.js" defer></script>
+</head>
+<body>
+
+<div class="sun" aria-hidden="false"><div class="sun-disc"><img src="assets/y2k/sun-kitten.jpg" alt="A kitten shining as the sun"></div></div>
+
+<div class="page">
+
+  <header class="banner">
+    <h1 class="wordart">~*~ tulip sweeper ~*~</h1>
+    <p class="tagline">this is what life is really about.</p>
+    <div class="ticker" aria-hidden="true"><span>★ welcome 2 my page!! ★ thanx 4 stopping by ★ no guessing allowed ★ stay hydrated ★ u found the secret page!!! ★ welcome 2 my page!! ★ thanx 4 stopping by ★ no guessing allowed ★ stay hydrated ★ u found the secret page!!! ★</span></div>
+    <nav class="gelbar">
+      <a class="gel pink" href="index.html">« back 2 portfolio</a>
+      <a class="gel lime" href="#play">play!!</a>
+      <a class="gel cyan" href="#chat">chatroom</a>
+      <a class="gel orange" href="#pics">my pics</a>
+    </nav>
+  </header>
+
+  <!-- shown if someone lands here without finding the 3 hidden spots -->
+  <section id="locked" class="box locked" hidden>
+    <h2 class="box-head orange-head">ACCESS DENIED!!!1!</h2>
+    <div class="box-body">
+      <p>this page is TOP SECRET. there are 3 hidden marks on the home page... find them all 2 get in ;)</p>
+      <p><a class="gel pink" href="index.html">take me home</a></p>
+    </div>
+  </section>
+
+  <div id="game" class="cols" hidden>
+
+    <aside class="side">
+      <section class="box">
+        <h2 class="box-head orange-head">♫ my profile song ♫</h2>
+        <div class="box-body" id="song"></div>
+      </section>
+
+      <section class="box" id="pics">
+        <h2 class="box-head pink-head">max's profile</h2>
+        <div class="box-body center">
+          <div class="polaroid"><img src="assets/y2k/milk.jpg" alt="Drinking a glass of milk"><span>milk machine</span></div>
+          <p class="online"><span class="blink">●</span> ONLINE NOW!</p>
+          <table class="details">
+            <tr><td>Mood:</td><td>milky 🥛</td></tr>
+            <tr><td>Status:</td><td>sweeping... mines<br><span class="nowrap">ᕦ( ▀̿ Ĺ̯ ▀̿ |</span></td></tr>
+            <tr><td>Here for:</td><td>no-guess boards</td></tr>
+            <tr><td>Fav sun:</td><td>the kitten one</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="box">
+        <h2 class="box-head cyan-head">my high scores</h2>
+        <div class="box-body">
+          <p class="dd-note" id="best"></p>
+          <p class="small">beat ur own record!! (saved on this computer)</p>
+        </div>
+      </section>
+
+      <div class="construction">🚧 UNDER CONSTRUCTION 🚧</div>
+    </aside>
+
+    <main class="main">
+      <section class="box" id="play">
+        <h2 class="box-head lime-head">★ tulip sweeper ★ <small>(a minesweeper-style game)</small></h2>
+        <div class="box-body">
+          <div class="dd-controls">
+            <button class="gel small cyan" data-level="beginner">easy</button>
+            <button class="gel small orange" data-level="intermediate">medium</button>
+            <button class="gel small pink" data-level="expert">HARD!!</button>
+            <span class="sep"></span>
+            <button class="gel small lime dd-toggle" id="noguess" aria-pressed="true">no-guess</button>
+            <button class="gel small purple dd-toggle" id="flagmode" aria-pressed="false">flag mode</button>
+          </div>
+
+          <div class="dd-bar">
+            <div class="lcd"><span>mines</span><b id="left">010</b></div>
+            <button class="dd-status" id="status" title="New board">Ready!</button>
+            <div class="lcd"><span>time</span><b id="time">000</b></div>
+          </div>
+
+          <div class="dd-stage"><div class="board" id="board" role="grid"></div></div>
+          <p class="dd-note" id="note"></p>
+          <p class="center"><button class="gel lime" id="newgame">new board!!</button></p>
+          <p class="small center">click = dig · right-click / long-press / flag mode = flag · click a number = clear around it · N = new · F = flag mode</p>
+        </div>
+      </section>
+
+      <section class="box" id="chat">
+        <h2 class="box-head purple-head">~ chatroom ~ <small>(1 person online: u)</small></h2>
+        <div class="box-body">
+          <div class="chat">
+            <div class="chat-log" id="chatLog" aria-live="polite"></div>
+            <aside class="buddies">
+              <b>Buddy List</b>
+              <div class="buddy"><span class="dot"></span><span>milk_enjoyer_04</span></div>
+              <div class="buddy off"><span class="dot"></span>literally nobody else</div>
+            </aside>
+          </div>
+          <form class="chat-form" id="chatForm">
+            <span class="chat-as">milk_enjoyer_04:</span>
+            <input id="chatMsg" maxlength="300" autocomplete="off" placeholder="say something 2 urself...">
+            <button class="gel small lime" type="submit">send</button>
+            <button class="gel small pink" type="button" id="chatClear">clear</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="counter">ur visitor # <b id="visits">000001</b></div>
+    <details class="credits-box"><summary>♫ credits ♫</summary><p id="songCredit"></p></details>
+    <p>best viewed in 800×600 · made with ♥ and a lot of milk</p>
+  </footer>
+</div>
+</body>
+</html>
