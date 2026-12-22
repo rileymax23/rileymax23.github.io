@@ -87,16 +87,21 @@
     </div>
 
     <div>
-      <div class="col-label label"><span>Send a message</span><span>Opens your email</span></div>
-      <form id="compose">
+      <div class="col-label label"><span>Send a message</span><span>Goes straight to Max</span></div>
+      <form id="compose" novalidate>
         <div class="two">
-          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" required></div>
-          <div class="field"><label for="f-co">Company</label><input id="f-co" name="company"></div>
+          <div class="field"><label for="f-name">Your name *</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-co">Company</label><input id="f-co" name="company" autocomplete="organization"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="f-email">Your email *</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="Optional"></div>
         </div>
         <div class="field"><label for="f-sub">Subject</label><input id="f-sub" name="subject" placeholder="Analyst role at ..."></div>
-        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
+        <div class="field"><label for="f-msg">Message *</label><textarea id="f-msg" name="message" required></textarea></div>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn lit" type="submit" style="width:100%;justify-content:space-between">Send message <span>→</span></button>
-        <p class="note">This opens your email app with the message filled in. Nothing is stored on this site.</p>
+        <p class="note" id="f-status" role="status" aria-live="polite">Sends from this site. I reply to the email you enter.</p>
       </form>
     </div>
   </div>

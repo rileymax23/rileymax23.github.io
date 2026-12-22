@@ -277,6 +277,10 @@ form{padding:22px;background:var(--deep);border:1px solid var(--hair)}
 .field input:focus,.field textarea:focus{border-color:var(--olive)}
 .field textarea{min-height:140px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#f-status[data-kind="ok"]{color:var(--olive)}
+#f-status[data-kind="err"]{color:#E39A85}
+#compose button:disabled{opacity:.6;cursor:wait}
 .note{margin-top:12px;font:500 13px/1.6 var(--mono);color:var(--sage-text)}
 .avail{margin-top:20px}
 

@@ -431,13 +431,41 @@ function initProjects() {
 }
 
 /* ---------- connect page ---------- */
+/* Messages are delivered by Web3Forms (free, 250/month). The access key is safe to be public. */
+const FORM_KEY = "9fa146f6-57ff-4cd2-b503-1874bb59cc08";
 function initConnect() {
   const f = $("#compose"); if (!f) return;
-  f.addEventListener("submit", e => {
+  const st = $("#f-status"), btn = f.querySelector('button[type="submit"]');
+  const say = (msg, kind) => { st.textContent = msg; st.dataset.kind = kind || ""; };
+  f.addEventListener("submit", async e => {
     e.preventDefault();
     const d = new FormData(f);
-    const body = `${d.get("message")}\n\n${d.get("name")}${d.get("company") ? " · " + d.get("company") : ""}`;
-    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(d.get("subject") || "Hello from your portfolio")}&body=${encodeURIComponent(body)}`;
+    if (d.get("botcheck")) return;
+    const name = (d.get("name") || "").trim(), email = (d.get("email") || "").trim(), msg = (d.get("message") || "").trim();
+    if (!name || !msg) return say("Please add your name and a message.", "err");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say("Please enter a valid email so I can reply.", "err");
+    if (FORM_KEY.startsWith("PASTE")) return say(`Messaging isn't switched on yet. Email me at ${CONFIG.email}.`, "err");
+    btn.disabled = true; say("Sending...");
+    const company = (d.get("company") || "").trim(), phone = (d.get("phone") || "").trim();
+    const payload = {
+      access_key: FORM_KEY,
+      subject: `Portfolio: ${(d.get("subject") || "").trim() || "New message"} (from ${name})`,
+      from_name: "Max Williams Portfolio",
+      replyto: email,
+      name, email, phone: phone || "Not given", company: company || "Not given",
+      message: msg, botcheck: ""
+    };
+    try {
+      const r = await fetch("https://api.web3forms.com/submit", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const out = await r.json().catch(() => ({}));
+      if (!r.ok || !out.success) throw new Error(out.message || "failed");
+      f.reset(); say(`Thanks, ${name.split(" ")[0]}. Your message is on its way, and I'll reply to ${email}.`, "ok");
+    } catch (err) {
+      say(`That didn't go through. Try again, or email me at ${CONFIG.email}.`, "err");
+    } finally { btn.disabled = false; }
   });
 }
 
