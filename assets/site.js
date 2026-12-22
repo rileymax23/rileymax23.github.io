@@ -3,9 +3,9 @@
    ===================================================================== */
 const CONFIG = {
   name: "Max Williams",                       // the name you go by
-  legalName: "Riley Max Williams",            // shown on the home page so it matches your resume
+  legalName: "Riley Maxwell Williams",            // shown on the home page so it matches your resume
   initials: "MW",
-  headline: "Finance graduate building forecasts, valuations and models that hold up to questions.",
+  headline: "Finance graduate building forecasts, valuations, and models across industries with impact.",
   location: "Austin, TX",
   timezone: "America/Chicago",
   status: "Open to work",
@@ -145,6 +145,49 @@ const UPCOMING = {
     }
   ]
 };
+
+/* =====================================================================
+   4) FROM SCHOOL: class projects, shown in their own section at the
+   bottom of the projects page.
+   ===================================================================== */
+const SCHOOL = [
+  {
+    title: "UFC Underdog Betting Market Efficiency",
+    course: "FIN 4301 Sports Finance · Fall 2026",
+    role: "Four-person team · my part: data verification, regression and backtesting",
+    summary: "Tested whether UFC underdogs priced at +200 or longer win more often than their betting odds imply, using a regression and a flat-stake, out-of-sample backtest.",
+    results: "The market was efficient: underdogs at +200 or longer won about as often as their odds implied, so betting on them showed no reliable edge",
+    status: "Solo rebuild planned",
+    tools: ["Regression", "Backtesting", "Monte Carlo", "Excel"],
+    // put each file in the files folder, then fill in its url, e.g. "files/ufc-deck.pdf"
+    files: [
+      { type: "PDF",  label: "Presentation deck", url: "" },
+      { type: "XLSX", label: "Data & regression model", url: "" }
+    ]
+  },
+  {
+    title: "Ecolab Inc. Valuation & Forecast Model",
+    course: "FIN 3313 Financial Management · Fall 2025",
+    role: "[Solo build / team and your part]",
+    summary: "Built a multi-variable Excel model forecasting Ecolab's revenue, cost drivers and margins, with projected P&L statements, free cash flow and a DCF valuation.",
+    results: "[Your implied share price vs. the market price]",
+    tools: ["Excel", "DCF", "FCF forecasting", "P&L projections"],
+    files: [
+      { type: "XLSX", label: "DCF model", url: "" }
+    ]
+  },
+  {
+    title: "[Company] Valuation",
+    course: "FIN 3316 Financial Information Technologies · Fall 2025",
+    role: "[Solo build / team and your part]",
+    summary: "[One or two sentences on what you valued, how, and the question it answered.]",
+    results: "[Your key result]",
+    tools: ["Excel", "DCF", "Valuation"],
+    files: [
+      { type: "XLSX", label: "DCF model", url: "" }
+    ]
+  }
+];
 
 /* =====================================================================
    Below here runs the site. No need to edit.
@@ -329,6 +372,30 @@ function initProjects() {
   $("#prev").onclick = () => step(-1);
   $("#next").onclick = () => step(1);
   window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+  const school = $("#school");
+  if (school && typeof SCHOOL !== "undefined") {
+    school.innerHTML = `
+      <div class="up-head"><h2>From school</h2><span class="label">Class projects</span></div>
+      <div class="up-grid">${SCHOOL.map(p => `
+        <article class="up-card done">
+          <span class="label">${p.course}</span>
+          <h3>${p.title}</h3>
+          <p>${p.summary}</p>
+          <div class="up-spec">${[["Role", p.role], ["Result", p.results], ["Status", p.status]].filter(r => r[1]).map(([k, v]) => `<div class="spec-row"><span>${k}</span><b>${v}</b></div>`).join("")}</div>
+          <div class="tags">${p.tools.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          ${p.files && p.files.length ? `<div class="up-files"><span class="label">Downloads</span><div class="dl-row">${p.files.map(f => f.url
+              ? `<a class="dl" href="${f.url}" download><b>${f.type}</b><span>${f.label}</span><i>↓</i></a>`
+              : `<span class="dl soon" title="Uploading soon"><b>${f.type}</b><span>${f.label}</span><i>soon</i></span>`).join("")}</div></div>` : ""}
+        </article>`).join("")}</div>`;
+  }
+  // side jump menu: highlight the section in view
+  const jumps = $$(".jump a");
+  if (jumps.length && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting) jumps.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+    }), { rootMargin: "-40% 0px -55% 0px" });
+    jumps.forEach(a => { const t = document.querySelector(a.getAttribute("href")); if (t) io.observe(t); });
+  }
   const up = $("#upcoming");
   if (up && typeof UPCOMING !== "undefined") {
     up.innerHTML = `

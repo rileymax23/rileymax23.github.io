@@ -30,16 +30,19 @@
   </div>
 </section>
 
+<nav class="jump" aria-label="Jump to section">
+  <span class="label">Jump to</span>
+  <a href="#series">Clean energy series</a>
+  <a href="#upcoming">Next up</a>
+  <a href="#school">From school</a>
+</nav>
+
 <div class="wrap">
-  <div class="series">
-    <span class="label series-q">One question: is Texas clean energy worth investing in, and how would a company run it?</span>
-    <ol class="series-steps">
-      <li><b>01 Market</b><span>Risk vs. return → beta</span></li>
-      <li><b>02 Company</b><span>Valuation → WACC</span></li>
-      <li><b>03 Operations</b><span>Budget, close, invest</span></li>
-      <li><b>Capstone</b><span>Investment memo</span></li>
-    </ol>
-  </div>
+  <section class="thesis" id="series">
+    <span class="label">My thesis</span>
+    <h2>Is clean energy the future of Texas?</h2>
+    <p>And can real data prove it? These projects test the question with real market prices, real company filings and real power prices.</p>
+  </section>
   <div class="bay">
     <aside>
       <div class="col-label label"><span>Select project</span><span>← →</span></div>
@@ -51,12 +54,12 @@
     </aside>
 
     <div class="center">
-      <div class="col-label label"><span>Walkthrough</span><a id="ytlink" class="yt-link" target="_blank" rel="noopener" hidden>Watch on YouTube ↗</a></div>
+      <div class="stage-top"><span class="label">Walkthrough</span><div class="pager"><button class="btn line sm" id="prev" data-key="arrowleft" aria-label="Previous project">← Prev</button><button class="btn line sm" id="next" data-key="arrowright" aria-label="Next project">Next →</button></div></div>
       <div class="stage brackets" id="stage"></div>
       <div class="detail">
         <div class="detail-bar">
           <h2 id="ptitle"></h2>
-          <div class="pager"><button class="btn line sm" id="prev" data-key="arrowleft" aria-label="Previous project">←</button><button class="btn line sm" id="next" data-key="arrowright" aria-label="Next project">→</button></div>
+          <a id="ytlink" class="yt-link label" target="_blank" rel="noopener" hidden>Watch on YouTube ↗</a>
         </div>
         <p id="psummary"></p>
         <ul class="findings" id="pfind"></ul>
@@ -78,6 +81,7 @@
     </aside>
   </div>
   <section class="upcoming" id="upcoming"></section>
+  <section class="upcoming" id="school"></section>
 </div>
 </main>
 <footer><div class="wrap"><span>&copy; <span id="yr"></span> <span data-cfg="name">Max Williams</span></span><span>Finance portfolio</span></div></footer>
