@@ -155,14 +155,13 @@ const SCHOOL = [
     title: "UFC Underdog Betting Market Efficiency",
     course: "FIN 4301 Sports Finance · Fall 2026",
     role: "Four-person team · my part: data verification, regression and backtesting",
-    summary: "Tested whether UFC underdogs priced at +200 or longer win more often than their betting odds imply, using a regression and a flat-stake, out-of-sample backtest.",
-    results: "The market was efficient: underdogs at +200 or longer won about as often as their odds implied, so betting on them showed no reliable edge",
+    summary: "Tested whether UFC underdogs priced at +200 or longer win more often than their odds imply, using 1,365 fights from Nov 2014 to Sep 2023: a calibration regression, odds buckets, a train/test backtest of three betting rules and a 10,000-run Monte Carlo.",
+    results: "Hypothesis rejected: no profitable edge. Underdogs won 22.6% of the time against a 25.1% implied chance, every betting rule lost money out of sample, and the -11.8% ROI had about a 1% chance of being bad luck",
     status: "Solo rebuild planned",
     tools: ["Regression", "Backtesting", "Monte Carlo", "Excel"],
-    // put each file in the files folder, then fill in its url, e.g. "files/ufc-deck.pdf"
     files: [
-      { type: "PDF",  label: "Presentation deck", url: "" },
-      { type: "XLSX", label: "Data & regression model", url: "" }
+      { type: "PDF",  label: "Presentation deck", url: "files/ufc-underdog-deck.pdf" },
+      { type: "XLSX", label: "Data & regression model", url: "files/ufc-underdog-model.xlsx" }
     ]
   },
   {
