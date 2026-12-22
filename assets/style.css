@@ -349,13 +349,4 @@ form{padding:22px;background:var(--deep);border:1px solid var(--hair)}
   .hero .p1{left:6px;top:8px}.hero .p2{right:6px;top:8px}
 }
 
-/* respect visitors who turn off motion */
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
 
-/* keep the ticker scrolling and the status dot blinking even when the device asks for less motion (owner's choice) */
-@media (prefers-reduced-motion:reduce){
-  .ticker-track{animation:scroll var(--tick-dur,40s) linear infinite!important}
-  .live::before{animation:blink 1.6s steps(2) infinite!important}
-}
