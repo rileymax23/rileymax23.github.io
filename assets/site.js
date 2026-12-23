@@ -468,14 +468,50 @@ function initProjects() {
    Put each photo in files/photos/ and add a line here. Wide photos can take
    two columns with wide: true. Captions are optional. */
 const PHOTOS = [
-  // { src: "files/photos/example.jpg", alt: "What the photo shows", caption: "Place, year", wide: false }
+  { src: "files/photos/o2.jpg",  alt: "A 1940 stone tunnel under a foggy, moss-covered forest hillside" },
+  { src: "files/photos/p1.jpg",  alt: "Tram tracks curving over cobblestones toward a green-domed baroque church in Prague" },
+  { src: "files/photos/p2.jpg",  alt: "An ornate silver tomb under red drapes inside a Gothic cathedral" },
+  { src: "files/photos/p3.jpg",  alt: "Sunlight through tall Gothic cathedral windows and ribbed vaulting" },
+  { src: "files/photos/p5.jpg",  alt: "Cherry blossoms framing a neo-Renaissance concert hall on a cobblestone square" },
+  { src: "files/photos/lm1.jpg", alt: "A limestone bluff over a quiet green river on a misty day" },
+  { src: "files/photos/p6.jpg",  alt: "The Charles Bridge and Prague's old town reflected in the Vltava river" },
+  { src: "files/photos/s1.jpg",  alt: "A full moon rising over hills at a pink sunset, seen through power lines" },
+  { src: "files/photos/s2.jpg",  alt: "Light through tall stained-glass windows in a Gothic library reading room" },
+  { src: "files/photos/p4.jpg",  alt: "A carved Gothic cathedral portal above bronze doors" },
+  { src: "files/photos/o1.jpg",  alt: "A snow-capped mountain rising behind downtown towers and evergreens" }
 ];
 function initGallery() {
   const g = $("#gallery"); if (!g) return;
   reveals();
   g.innerHTML = PHOTOS.length
-    ? PHOTOS.map(p => `<figure class="shot${p.wide ? " wide" : ""}"><img src="${p.src}" alt="${esc(p.alt || "")}" loading="lazy">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}</figure>`).join("")
+    ? PHOTOS.map(p => `<figure class="shot${p.wide ? " wide" : ""}"><button class="zoom" aria-label="Enlarge photo: ${esc(p.alt || "")}"><img src="${p.src}" alt="${esc(p.alt || "")}" loading="lazy" decoding="async"></button>${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}</figure>`).join("")
     : Array.from({ length: 6 }, (_, i) => `<figure class="shot empty"><span>Photo ${i + 1}</span></figure>`).join("");
+  // click a photo to see it large; click anywhere outside it, press Esc or use Close to go back
+  if (PHOTOS.length) {
+    const box = document.createElement("div");
+    box.className = "lightbox"; box.hidden = true;
+    box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Enlarged photo");
+    box.innerHTML = `<button class="lb-close">Close</button><img alt="">`;
+    document.body.appendChild(box);
+    const big = box.querySelector("img"), closeBtn = box.querySelector(".lb-close");
+    let opener = null;
+    const close = () => {
+      box.classList.remove("open");
+      document.body.style.overflow = "";
+      setTimeout(() => { box.hidden = true; big.removeAttribute("src"); }, 250);
+      if (opener) opener.focus();
+    };
+    g.addEventListener("click", e => {
+      const b = e.target.closest(".zoom"); if (!b) return;
+      const img = b.querySelector("img");
+      opener = b; big.src = img.currentSrc || img.src; big.alt = img.alt;
+      box.hidden = false; document.body.style.overflow = "hidden";
+      requestAnimationFrame(() => box.classList.add("open"));
+      closeBtn.focus();
+    });
+    box.addEventListener("click", e => { if (e.target !== big) close(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) close(); });
+  }
   // each photo fades up into place as it scrolls into view
   if (!("IntersectionObserver" in window)) { $$(".shot").forEach(s => s.classList.add("in")); return; }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });

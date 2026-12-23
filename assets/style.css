@@ -196,13 +196,24 @@ main:has(.cta) + .foot { padding-top: 40px; }
 .about-close { margin-top: 10px; font-size: 22px; font-weight: 700; color: #2D5A27; text-align: center; }   /* body + 3pt, forest green */
 .gallery-wrap { padding-top: 18vh; }
 .photos-title { font: 700 clamp(56px, 6vw, 120px)/1 var(--display); color: var(--ink); text-align: center; letter-spacing: -.02em; }
-.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 72px; }
+.gallery { columns: 3; column-gap: 28px; margin-top: 72px; }   /* masonry: photos keep their own shape */
 .shot { opacity: 0; transform: translateY(40px) scale(.98); transition: opacity 1s var(--ease), transform 1s var(--ease); }
 .shot.in { opacity: 1; transform: none; }
 .shot:nth-child(3n+2) { transition-delay: .1s; } .shot:nth-child(3n) { transition-delay: .2s; }
 .shot.wide { grid-column: span 2; }
-.shot img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+.shot { break-inside: avoid; margin-bottom: 28px; }
+.shot img { width: 100%; height: auto; display: block; }
 .shot.wide img { aspect-ratio: auto; height: 100%; }
+.zoom { display: block; width: 100%; padding: 0; cursor: zoom-in; }
+.zoom img { transition: opacity .2s; }
+.zoom:hover img { opacity: .92; }
+.lightbox { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 56px; background: rgba(38, 38, 38, .88); opacity: 0; transition: opacity .25s var(--ease); cursor: zoom-out; }
+.lightbox[hidden] { display: none; }
+.lightbox.open { opacity: 1; }
+.lightbox img { max-width: 100%; max-height: calc(100vh - 112px); width: auto; height: auto; box-shadow: 0 20px 60px rgba(0,0,0,.4); transform: scale(.96); transition: transform .3s var(--ease); cursor: default; }
+.lightbox.open img { transform: none; }
+.lb-close { position: absolute; top: 18px; right: 24px; color: #F8F2E2; font-size: 16px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(248,242,226,.4); cursor: pointer; }
+.lb-close:hover { text-decoration-color: #F8F2E2; }
 .shot figcaption { padding-top: 10px; font-size: 13px; color: var(--muted); }
 .shot.empty { display: grid; place-items: center; aspect-ratio: 3 / 2; background: #EFE7D2; color: var(--muted); font: 800 15px var(--dot); }
 .about-facts { padding-top: 24px; }
