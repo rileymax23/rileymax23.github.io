@@ -4,7 +4,7 @@
    Doto (the ticker font) for the name, page titles and numbers.
    ===================================================================== */
 :root {
-  --paper: #F3EDE1; --ink: #23261B; --muted: #675F4F; --hair: #D9D1BF;
+  --paper: #F8F2E2; --ink: #23261B; --muted: #675F4F; --hair: #DED4BD;
   --up: #3F6B2A; --down: #9C3B27;
   --sans:  "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: "IBM Plex Serif", Georgia, serif;
@@ -69,7 +69,7 @@ h3 { font: 500 23px/1.25 var(--serif); letter-spacing: -.005em; }
 .links { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 26px; font-weight: 500; }
 
 /* the headshot is set like a newspaper photo: a mat, a hairline frame, a caption */
-.photo { background: #EAE3D3; border: 1px solid #000; padding: 8px 8px 0; box-shadow: 6px 6px 0 #DDD4C0; }
+.photo { background: #EFE7D2; border: 1px solid #000; padding: 8px 8px 0; box-shadow: 6px 6px 0 #E2D8C0; }
 .portrait { position: relative; aspect-ratio: 4 / 5; background: var(--hair); overflow: hidden; }
 .portrait img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) contrast(1.02); transition: transform 1.2s var(--ease); }
 .photo:hover .portrait img { transform: scale(1.03); }
@@ -160,7 +160,7 @@ main:has(.cta) + .foot { padding-top: 40px; }
 .findings li { padding-left: 20px; position: relative; }
 .findings li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 6px; height: 6px; background: var(--muted); }
 .stage { aspect-ratio: 16 / 9; background: var(--ink); }
-.stage.empty { display: grid; place-items: center; background: #EAE3D3; color: var(--muted); font: 800 15px var(--dot); }
+.stage.empty { display: grid; place-items: center; background: #EFE7D2; color: var(--muted); font: 800 15px var(--dot); }
 .stage iframe { width: 100%; height: 100%; border: 0; display: block; }
 .poster { position: relative; width: 100%; height: 100%; display: block; }
 .poster img { width: 100%; height: 100%; object-fit: cover; }
@@ -178,7 +178,7 @@ main:has(.cta) + .foot { padding-top: 40px; }
 .mini .result { padding-left: 16px; border-left: 2px solid var(--up); font: italic 400 18px/1.5 var(--serif); }
 
 /* planned work sits on a dark band so it reads as a different chapter */
-.band { --ink: #F3EDE1; --muted: #A9AE96; --hair: #474B3A; --up: #9DBB7E; color: var(--ink); background: #23261B; box-shadow: 0 0 0 100vmax #23261B; clip-path: inset(0 -100vmax); margin-top: 88px; padding: 64px 0 72px; }
+.band { --ink: #F8F2E2; --muted: #A9AE96; --hair: #474B3A; --up: #9DBB7E; color: var(--ink); background: #23261B; box-shadow: 0 0 0 100vmax #23261B; clip-path: inset(0 -100vmax); margin-top: 88px; padding: 64px 0 72px; }
 #school { padding-top: 88px; }
 .ask { padding: 88px 0 0; font: 400 20px/1.5 var(--serif); }
 
@@ -201,7 +201,7 @@ main:has(.cta) + .foot { padding-top: 40px; }
 .shot img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
 .shot.wide img { aspect-ratio: auto; height: 100%; }
 .shot figcaption { padding-top: 10px; font-size: 13px; color: var(--muted); }
-.shot.empty { display: grid; place-items: center; aspect-ratio: 3 / 2; background: #EAE3D3; color: var(--muted); font: 800 15px var(--dot); }
+.shot.empty { display: grid; place-items: center; aspect-ratio: 3 / 2; background: #EFE7D2; color: var(--muted); font: 800 15px var(--dot); }
 .about-facts { padding-top: 24px; }
 .about-facts dl { display: grid; grid-template-columns: 120px minmax(0, 1fr); border-top: 1px solid var(--hair); }
 .about-facts dt, .about-facts dd { padding: 13px 0; border-bottom: 1px dashed var(--hair); }
