@@ -31,7 +31,8 @@ const CONFIG = {
 const PROJECTS = [
   {
     id: "clean-energy-risk-return",
-    title: "Clean Energy Stocks: Risk vs. Return",
+    blurb: "Ten-year risk-adjusted returns for 10 clean energy equities against the S&P 500, with sector beta and CAPM cost of equity.",
+    title: "Clean Energy Equities: Risk-Return Analysis",
     category: "01 · Market",
     year: "Dec 2026",
     role: "Solo build",
@@ -51,7 +52,8 @@ const PROJECTS = [
   },
   {
     id: "canadian-solar-valuation",
-    title: "Canadian Solar (NASDAQ: CSIQ) DCF & Sum-of-the-Parts",
+    blurb: "Segment DCF built from SEC filings, with a WACC build, sensitivity tables, trading comps and a price target.",
+    title: "Canadian Solar (CSIQ) Sum-of-the-Parts Valuation",
     category: "02 · Company",
     year: "Dec 2026",
     role: "Solo build",
@@ -71,7 +73,8 @@ const PROJECTS = [
   },
   {
     id: "solar-storage-fpa",
-    title: "Texas Solar + Storage Operator: Budget, Close & Reforecast",
+    blurb: "Driver-based budget, 12 months of budget vs. actual variance analysis, a mid-year reforecast and a second-site NPV/IRR.",
+    title: "Solar-Plus-Storage Operating Budget & Reforecast",
     category: "03 · Operations",
     year: "Jan 2027",
     role: "Solo build",
@@ -91,7 +94,8 @@ const PROJECTS = [
   },
   {
     id: "capstone-memo",
-    title: "Capstone: Investment Committee Memo & Deck",
+    blurb: "Investment recommendation drawing on the full series: one-page memo, 10-slide deck and video walkthrough.",
+    title: "Texas Clean Energy Investment Committee Memo",
     category: "Capstone",
     year: "Jan 2027",
     role: "Solo build",
@@ -128,7 +132,7 @@ const UPCOMING = {
   intro: "A second series applying the same FP&A toolkit to public transit: capital decisions, operating costs and long-term funding.",
   projects: [
     {
-      title: "CapMetro Electric vs. Hybrid Buses: Total Cost of Ownership",
+      title: "CapMetro Fleet Electrification: Total Cost of Ownership",
       role: "Solo build",
       data: "CapMetro budgets and board documents; FTA National Transit Database",
       deliverables: "Excel cost model, Power BI page, video",
@@ -136,7 +140,7 @@ const UPCOMING = {
       tools: ["Excel", "NPV", "Scenario analysis", "Power BI"]
     },
     {
-      title: "Project Connect: Funding vs. Cost Forecast",
+      title: "Project Connect Funding Gap Forecast",
       role: "Solo build",
       data: "Austin Transit Partnership and CapMetro budgets; Travis County tax-base data",
       deliverables: "Excel forecast model, one-page summary, video",
@@ -152,7 +156,7 @@ const UPCOMING = {
    ===================================================================== */
 const SCHOOL = [
   {
-    title: "UFC Underdog Betting Market Efficiency",
+    title: "UFC Betting Market Efficiency Study",
     course: "FIN 4301 Sports Finance · Fall 2026",
     role: "Four-person team · my part: data verification, regression and backtesting",
     summary: "Tested whether UFC underdogs priced at +200 or longer win more often than their odds imply, using 1,365 fights from Nov 2014 to Sep 2023: a calibration regression, odds buckets, a train/test backtest of three betting rules and a 10,000-run Monte Carlo.",
@@ -272,7 +276,7 @@ function copyButtons() {
   $$("[data-copy]").forEach(b => b.addEventListener("click", async () => {
     const v = CONFIG[b.dataset.copy];
     try { await navigator.clipboard.writeText(v); } catch { prompt("Copy:", v); return; }
-    const t = b.textContent; b.textContent = "COPIED"; b.classList.add("done");
+    const t = b.textContent; b.textContent = "Copied"; b.classList.add("done");
     setTimeout(() => { b.textContent = t; b.classList.remove("done"); }, 1400);
   }));
 }
@@ -290,7 +294,7 @@ function secrets() {
       try { localStorage.setItem("dd-unlocked", "1"); } catch {}
       const t = document.createElement("a");
       t.className = "toast"; t.href = "dd.html#unlock";
-      t.innerHTML = `<span class="label">Secret found</span><b>Tulip Sweeper unlocked →</b>`;
+      t.innerHTML = `Secret found. <b>Tulip Sweeper unlocked</b>`;
       document.body.appendChild(t);
       setTimeout(() => location.href = "dd.html#unlock", 1600);
     }
@@ -313,109 +317,151 @@ function ticker() {
   let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(build, 200); });
 }
 
-/* ---------- home page ---------- */
+/* ---------- v3 helpers ---------- */
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const cleanCat = c => String(c).replace(/^\d+\s*·\s*/, "");          // "01 · Market" -> "Market"
+const fileLinks = files => {
+  const ready = (files || []).filter(f => f.url);
+  return ready.length
+    ? `<p class="files">${ready.map(f => `<a href="${f.url}" download>${esc(f.label)} <span>${f.type}</span></a>`).join("")}</p>`
+    : "";
+};
+const facts = rows => `<dl class="facts">${rows.filter(r => r[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
+
+/* ---------- home: featured slider (auto-advances, pauses on hover/focus) ---------- */
+const SLIDES = [
+  { kicker: "Clean energy series", title: "Is clean energy the future of Texas? Four solo projects, from market risk down to one operator's budget.", href: "projects.html#series", cta: "See the series" },
+  { kicker: "Valuation", title: "Ecolab came out overvalued: a $256 share price against my $113 to $175 range.", href: "projects.html#school", cta: "See the model" },
+  { kicker: "Market efficiency", title: "UFC underdogs won less often than their odds implied: 22.6% against 25.1%.", href: "projects.html#school", cta: "See the study" },
+  { kicker: "Next up", title: "An Austin transit series on CapMetro fleet costs and Project Connect funding, planned for 2027.", href: "projects.html#upcoming", cta: "See what's planned" }
+];
+function slider() {
+  const box = $("#slider"); if (!box) return;
+  const DUR = 6500;
+  box.innerHTML = `
+    <div class="slides">${SLIDES.map((s, i) => `
+      <a class="slide${i ? "" : " on"}" href="${s.href}" aria-hidden="${i ? "true" : "false"}" ${i ? 'tabindex="-1"' : ""}>
+        <span class="kicker">${esc(s.kicker)}</span>
+        <span class="stitle">${esc(s.title)}</span>
+        <span class="scta">${esc(s.cta)}</span>
+      </a>`).join("")}</div>
+    <div class="sbar">${SLIDES.map((s, i) => `<button class="sdot" aria-label="Show slide ${i + 1}: ${esc(s.kicker)}"><i></i><span>${esc(s.kicker)}</span></button>`).join("")}</div>`;
+  const slides = $$(".slide", box), dots = $$(".sdot", box);
+  let cur = 0, timer = null, paused = false;
+  const go = n => {
+    cur = (n + SLIDES.length) % SLIDES.length;
+    slides.forEach((s, i) => { const on = i === cur; s.classList.toggle("on", on); s.setAttribute("aria-hidden", !on); on ? s.removeAttribute("tabindex") : s.setAttribute("tabindex", "-1"); });
+    dots.forEach((d, i) => { d.classList.toggle("on", i === cur); d.classList.toggle("past", i < cur); d.querySelector("i").style.animation = "none"; void d.offsetWidth; d.querySelector("i").style.animation = ""; });
+    box.style.setProperty("--sdur", DUR + "ms");
+    clearTimeout(timer); if (!paused) timer = setTimeout(() => go(cur + 1), DUR);
+  };
+  dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
+  const pause = on => { paused = on; box.classList.toggle("paused", on); if (on) clearTimeout(timer); else go(cur); };
+  box.addEventListener("mouseenter", () => pause(true)); box.addEventListener("mouseleave", () => pause(false));
+  box.addEventListener("focusin", () => pause(true)); box.addEventListener("focusout", () => pause(false));
+  go(0);
+}
+
+/* ---------- scroll reveals and counting numbers ---------- */
+function reveals() {
+  const els = $$(".rv"); const nums = $$("[data-count]");
+  const count = el => {
+    const end = +el.dataset.count, dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || "", t0 = performance.now(), dur = 1400;
+    /* Doto's period and comma look alike, so draw the decimal point and thousands gap ourselves */
+    const fmt = v => (el.dataset.comma
+      ? String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, '<i class="sep"></i>')
+      : v.toFixed(dec).replace(".", '<i class="pt"></i>')) + suf;
+    const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.innerHTML = fmt(end * e); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add("in"); io.unobserve(en.target);
+    $$("[data-count]", en.target).forEach(count);
+  }), { threshold: .2 });
+  els.forEach(e => io.observe(e));
+  nums.forEach(n => { if (!n.closest(".rv")) count(n); });
+}
+
 function initHome() {
-  const box = $("#featured"); if (!box) return;
-  box.innerHTML = PROJECTS.map((p, i) => `
-    <a class="slot${youtube(p.video) ? " has-thumb" : ""}" href="projects.html#${p.id}">
-      ${youtube(p.video) ? `<img class="slot-thumb" src="${youtube(p.video).thumbSmall}" alt="" loading="lazy">` : ""}
-      <span class="slot-idx">${pad(i + 1)}</span>
-      <span class="slot-cat">${p.category}</span>
-      <span class="slot-title">${p.title}</span>
-      <span class="slot-foot"><span>${p.video ? "▶ Walkthrough" : "Walkthrough soon"}</span><span>→</span></span>
-    </a>`).join("");
-  $("#projCount").textContent = pad(PROJECTS.length);
+  const box = $("#featured");
+  if (box) box.innerHTML = PROJECTS.map((p, i) => `
+    <li><a href="projects.html#${p.id}">
+      <span class="num">${pad(i + 1)}</span>
+      <span class="ft">
+        <span class="fmeta">${esc(cleanCat(p.category))}, ${esc(p.year)}</span>
+        <span class="ftitle">${esc(p.title)}</span>
+        <span class="fsum">${esc(p.blurb || p.summary.split(/(?<=[.?!])\s/)[0])}</span>
+      </span>
+    </a></li>`).join("");
+  reveals();
 }
 
 /* ---------- projects page ---------- */
+function video(p) {
+  const v = youtube(p.video);
+  if (!v) return `<div class="stage empty"><span>Walkthrough video coming soon</span></div>`;
+  return `<div class="stage"><button class="poster" data-embed="${v.embed}" aria-label="Play walkthrough: ${esc(p.title)}">
+      <img src="${v.thumb}" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${v.thumbSmall}'}">
+      <span class="play">Play walkthrough</span></button></div>`;
+}
 function initProjects() {
-  const list = $("#plist"); if (!list) return;
-  list.innerHTML = PROJECTS.map((p, i) => `
-    <button class="prow" data-id="${p.id}">
-      <span class="prow-idx">${pad(i + 1)}</span>
-      <span><span class="prow-title">${p.title}</span><span class="prow-cat">${p.category} · ${p.year}</span></span>
-    </button>`).join("");
-  $$(".prow", list).forEach(b => b.addEventListener("click", () => { history.replaceState(null, "", "#" + b.dataset.id); show(b.dataset.id); }));
-  $("#ptotal").textContent = pad(PROJECTS.length);
-
+  const tabs = $("#vtabs"); if (!tabs) return;
+  tabs.innerHTML = PROJECTS.map((p, i) => `<button role="tab" data-id="${p.id}"><span class="num">${pad(i + 1)}</span>${esc(cleanCat(p.category))}</button>`).join("");
+  const panel = $("#vproj");
   function show(id) {
     const i = Math.max(0, PROJECTS.findIndex(p => p.id === id)), p = PROJECTS[i];
-    $$(".prow").forEach(b => b.classList.toggle("active", b.dataset.id === p.id));
-    $("#pcur").textContent = pad(i + 1);
-    $("#ptitle").textContent = p.title;
-    $("#psummary").textContent = p.summary;
-    $("#pfind").innerHTML = p.findings.map(f => `<li>${f}</li>`).join("");
-    $("#pspec").innerHTML = [["Level", p.category], ["Timeline", p.year], ["Role", p.role], ["Status", p.status], ["Data", p.data], ["Delivers", p.deliverables], ["Feeds", p.feeds]].filter(r => r[1])
-      .map(([k, v]) => `<div class="spec-row"><span>${k}</span><b>${v}</b></div>`).join("");
-    $("#ptools").innerHTML = p.tools.map(t => `<span class="tag">${t}</span>`).join("");
-    const slots = Math.max(6, Math.ceil(p.files.length / 3) * 3);
-    $("#pfiles").innerHTML = Array.from({ length: slots }, (_, k) => {
-      const f = p.files[k];
-      return f ? `<a class="file" href="${f.url}" target="_blank" rel="noopener"><b>${f.type}</b><span>${f.label}</span></a>`
-               : `<span class="file empty"></span>`;
-    }).join("");
-    $("#pcount").textContent = p.files.length ? `${p.files.length}/${slots}` : "Uploading soon";
-    const v = youtube(p.video), stage = $("#stage"), ext = $("#ytlink");
-    if (v) {
-      stage.innerHTML = `<button class="poster" aria-label="Play walkthrough: ${p.title}">
-          <img src="${v.thumb}" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${v.thumbSmall}'}">
-          <span class="play">▶ PLAY WALKTHROUGH</span></button>`;
-      $(".poster", stage).onclick = () => stage.innerHTML =
-        `<iframe src="${v.embed}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="${p.title} walkthrough"></iframe>`;
-      ext.href = v.watch; ext.hidden = false;
-    } else {
-      stage.innerHTML = `<div class="nosignal"><div class="pixels" data-n="70"></div><span>WALKTHROUGH RECORDING<br>IN PROGRESS</span></div>`;
-      ext.hidden = true;
-      pixels();
-    }
+    $$("button", tabs).forEach((b, k) => { b.setAttribute("aria-selected", k === i); b.classList.toggle("on", k === i); });
+    $("#vcount").textContent = `${pad(i + 1)} / ${pad(PROJECTS.length)}`;
+    panel.innerHTML = `
+      <div class="vmain">
+        <p class="vmeta">${esc(cleanCat(p.category))}, ${esc(p.year)}</p>
+        <h3>${esc(p.title)}</h3>
+        <p class="lede">${esc(p.summary)}</p>
+        <ul class="findings">${p.findings.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+      </div>
+      <div class="vside">
+        ${video(p)}
+        ${facts([["Role", p.role], ["Status", p.status], ["Data", p.data], ["Delivers", p.deliverables], ["Tools", p.tools.join(", ")]])}
+        ${fileLinks(p.files)}
+      </div>`;
+    panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
+    return p;
   }
-  const step = d => {
-    const i = PROJECTS.findIndex(p => p.id === location.hash.slice(1));
-    const n = PROJECTS[(Math.max(0, i) + d + PROJECTS.length) % PROJECTS.length];
-    history.replaceState(null, "", "#" + n.id); show(n.id);
-  };
-  $("#prev").onclick = () => step(-1);
-  $("#next").onclick = () => step(1);
-  window.addEventListener("hashchange", () => show(location.hash.slice(1)));
-  const school = $("#school");
-  if (school && typeof SCHOOL !== "undefined") {
-    school.innerHTML = `
-      <div class="up-head"><h2>From school</h2><span class="label">Class projects</span></div>
-      <div class="up-grid">${SCHOOL.map(p => `
-        <article class="up-card done">
-          <span class="label">${p.course}</span>
-          <h3>${p.title}</h3>
-          <p>${p.summary}</p>
-          <div class="up-spec">${[["Role", p.role], ["Result", p.results], ["Status", p.status]].filter(r => r[1]).map(([k, v]) => `<div class="spec-row"><span>${k}</span><b>${v}</b></div>`).join("")}</div>
-          <div class="tags">${p.tools.map(t => `<span class="tag">${t}</span>`).join("")}</div>
-          ${p.files && p.files.length ? `<div class="up-files"><span class="label">Downloads</span><div class="dl-row">${p.files.map(f => f.url
-              ? `<a class="dl" href="${f.url}" download><b>${f.type}</b><span>${f.label}</span><i>↓</i></a>`
-              : `<span class="dl soon" title="Uploading soon"><b>${f.type}</b><span>${f.label}</span><i>soon</i></span>`).join("")}</div></div>` : ""}
-        </article>`).join("")}</div>`;
-  }
-  // side jump menu: highlight the section in view
-  const jumps = $$(".jump a");
-  if (jumps.length && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(es => es.forEach(en => {
-      if (en.isIntersecting) jumps.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
-    }), { rootMargin: "-40% 0px -55% 0px" });
-    jumps.forEach(a => { const t = document.querySelector(a.getAttribute("href")); if (t) io.observe(t); });
-  }
-  const up = $("#upcoming");
-  if (up && typeof UPCOMING !== "undefined") {
-    up.innerHTML = `
-      <div class="up-head"><h2>${UPCOMING.title}</h2><span class="label">${UPCOMING.when}</span></div>
-      <p class="up-intro">${UPCOMING.intro}</p>
-      <div class="up-grid">${UPCOMING.projects.map((p, i) => `
-        <article class="up-card">
-          <span class="label">T${pad(i + 1)} · Planned</span>
-          <h3>${p.title}</h3>
-          <p>${p.summary}</p>
-          <div class="up-spec">${[["Timeline", "2027"], ["Role", p.role], ["Data", p.data], ["Delivers", p.deliverables]].filter(r => r[1]).map(([k, v]) => `<div class="spec-row"><span>${k}</span><b>${v}</b></div>`).join("")}</div>
-          <div class="tags">${p.tools.map(t => `<span class="tag">${t}</span>`).join("")}</div>
-        </article>`).join("")}</div>`;
-  }
-  show(location.hash.slice(1));
+  const pick = id => { history.replaceState(null, "", "#" + id); show(id); };
+  $$("button", tabs).forEach(b => b.addEventListener("click", () => pick(b.dataset.id)));
+  const curIdx = () => Math.max(0, PROJECTS.findIndex(p => p.id === location.hash.slice(1)));
+  $("#prev").onclick = () => pick(PROJECTS[(curIdx() - 1 + PROJECTS.length) % PROJECTS.length].id);
+  $("#next").onclick = () => pick(PROJECTS[(curIdx() + 1) % PROJECTS.length].id);
+  panel.addEventListener("click", e => {
+    const b = e.target.closest(".poster"); if (!b) return;
+    b.parentElement.innerHTML = `<iframe src="${b.dataset.embed}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="Project walkthrough"></iframe>`;
+  });
+  window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (PROJECTS.some(p => p.id === id)) { show(id); $("#series").scrollIntoView(); } });
+  const h = location.hash.slice(1);
+  show(PROJECTS.some(p => p.id === h) ? h : PROJECTS[0].id);
+  if (PROJECTS.some(p => p.id === h)) $("#series").scrollIntoView();
+
+  const up = $("#upcoming-list");
+  if (up) up.innerHTML = UPCOMING.projects.map((p, i) => `
+    <article class="mini">
+      <p class="vmeta"><span class="num">${pad(i + 1)}</span> Transit</p>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.summary)}</p>
+      <p class="tools">${esc(p.tools.join(", "))}</p>
+    </article>`).join("");
+
+  const sc = $("#school-list");
+  if (sc) sc.innerHTML = SCHOOL.map(p => `
+    <article class="mini">
+      <p class="vmeta">${esc(p.course.replace(" · ", ", "))}</p>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.summary)}</p>
+      <p class="result">${esc(p.results)}</p>
+      ${facts([["Role", p.role], ["Status", p.status]])}
+      ${fileLinks(p.files)}
+    </article>`).join("");
 }
 
 /* ---------- connect page ---------- */

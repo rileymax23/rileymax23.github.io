@@ -18,101 +18,68 @@
 <meta name="twitter:image" content="https://rileymax23.github.io/files/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Doto:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=202612221721">
-<script src="assets/site.js?v=202612221721" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800;900&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=v3e">
+<script src="assets/site.js?v=v3e" defer></script>
 </head>
-<body class="home">
-<header class="hud">
-  <div class="wrap">
-    <a class="mark" href="index.html"><i data-cfg="initials">MW</i><span data-cfg="name">Max Williams</span></a>
-    <nav class="tabs" aria-label="Main"><a class="tab" href="index.html" aria-current="page"><em>01</em>Home</a><a class="tab" href="projects.html"><em>02</em>Projects</a><a class="tab" href="connect.html"><em>03</em>Connect</a></nav>
-    <div class="hud-meta"><span class="live" data-cfg="status">Open to work</span><span class="hide-md" data-cfg="location">Austin, TX</span><span id="clock" class="hide-md"></span></div>
-  </div>
+<body id="top">
+<header class="top">
+  <nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="projects.html">Projects</a><a href="connect.html">Connect</a></nav>
+  <span class="status"><i></i><span data-cfg="status">Open to work</span></span>
 </header>
-
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span class="ticker-set">FP&amp;A<span>+</span>Valuation<span>+</span>Forecasting<span>+</span>DCF<span>+</span>Mortgage lending<span>+</span>Credit analysis<span>+</span>Excel modeling<span>+</span>Strategy<span>+</span></span></div></div>
 <main>
 <section class="hero">
-  <div class="pixels" data-n="120"></div>
-  <span class="plus p1" data-secret="1"></span><span class="plus p2" data-secret="2"></span>
-  <div class="wrap">
-    <div>
-      <div class="hero-top label">
-        <span><b data-cfg="legalName">Riley Maxwell Williams</b></span>
-        <span>Finance · <b>BBA, Texas State University</b></span>
-        <span>Based in <b data-cfg="location">Austin, TX</b></span>
-      </div>
-      <h1 class="name" aria-label="Max Williams"><span>Max</span><span>Williams</span></h1>
+  <div class="hero-main">
+    <h1 class="display" aria-label="Max Williams"><span class="line"><span>Max</span></span><span class="line"><span>Williams</span></span></h1>
+    <div class="hero-copy rise">
       <p class="headline" data-cfg="headline"></p>
-      <div class="actions">
-        <a class="btn solid" data-href="resume" data-key="r" target="_blank" rel="noopener">Resume <kbd>R</kbd></a>
-        <a class="btn solid" data-href="linkedin" data-key="l" target="_blank" rel="noopener">LinkedIn <kbd>L</kbd></a>
-        <a class="btn line" data-href="email" data-key="e">Email <kbd>E</kbd></a>
-        <a class="btn line" href="projects.html" data-key="p">Projects <kbd>P</kbd></a>
-      </div>
+      <p class="intro"><span data-cfg="legalName">Riley Maxwell Williams</span>. Finance, BBA from Texas State University. Based in Austin, TX.</p>
+      <p class="links"><a data-href="resume" data-key="r" target="_blank" rel="noopener">Resume</a><a data-href="linkedin" data-key="l" target="_blank" rel="noopener">LinkedIn</a><a href="connect.html" data-key="c">Get in touch</a></p>
     </div>
-    <!-- HEADSHOT: save as files/headshot.jpg (portrait, about 800x1000) -->
-    <figure class="portrait brackets">
-      <img src="files/headshot.jpg" alt="Headshot of Max Williams">
-      <div class="initials"></div>
-    </figure>
+  </div>
+  <figure class="photo rise">
+    <div class="portrait"><img src="files/headshot.jpg" alt="Headshot of Max Williams"><div class="initials"></div></div>
+    <figcaption><span>Riley (Max) Williams</span><span>Texas State, Class of 2026</span></figcaption>
+  </figure>
+</section>
+
+<section class="split">
+  <div class="glance rv">
+    <h2>At a glance</h2>
+    <dl class="glance-list">
+      <dt>Degree</dt><dd>BBA, Finance</dd>
+      <dt>School</dt><dd>Texas State University</dd>
+      <dt>GPA</dt><dd>3.54</dd>
+      <dt>Graduated</dt><dd>December 12, 2026</dd>
+      <dt>Targeting</dt><dd>FP&amp;A, energy, banking</dd>
+    </dl>
+  </div>
+  <div class="featured rv">
+    <h2>Featured projects</h2>
+    <ol class="feat" id="featured"></ol>
+    <p class="more"><a href="projects.html" data-key="p">All projects, including class work</a></p>
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div class="ticker-track"><span class="ticker-set">FP&amp;A<span>+</span>Valuation<span>+</span>Forecasting<span>+</span>DCF<span>+</span>Mortgage lending<span>+</span>Credit analysis<span>+</span>Excel modeling<span>+</span>Strategy<span>+</span></span></div></div>
-
-<section class="glance">
-  <div class="wrap">
-    <div class="sec-title"><h2>At a glance</h2></div>
-    <div class="grid">
-
-      <div class="panel span-5">
-        <div class="panel-head"><span class="label">Spec sheet</span><span class="label secret-num" data-secret="3">01</span></div>
-        <div class="spec-row"><span>Name</span><b>Riley Maxwell Williams</b></div>
-        <div class="spec-row"><span>Degree</span><b>BBA, Finance</b></div>
-        <div class="spec-row"><span>School</span><b>Texas State University</b></div>
-        <!-- GPA: final GPA -->
-        <div class="spec-row"><span>GPA</span><b>3.54</b></div>
-        <div class="spec-row"><span>Graduated</span><b>December 12, 2026</b></div>
-        <div class="spec-row"><span>Targeting</span><b>FP&amp;A · Energy · Banking</b></div>
-      </div>
-
-      <div class="panel span-7">
-        <div class="panel-head"><span class="label">Experience</span><span class="label">02</span></div>
-        <ul class="log">
-          <li class="current"><span class="dot"></span><div><h3>Residential Mortgage Loan Officer</h3><div class="where">Utopia Mortgage LLC · Jun 2025 – Present · Full-time</div><p>Refinance specialist. Support loans through the full loan lifecycle across VA, FHA, and conventional products by gathering borrower documentation, pre-qualifying applicants, and keeping files moving smoothly from application to closing.</p></div></li>
-          <li class="current"><span class="dot"></span><div><h3>Mortgage Operations &amp; Audit Specialist</h3><div class="where">Utopia Mortgage LLC · Feb 2023 – Present · Part-time</div><p>Manage payroll, finalize funded loans, and run internal file audits for completeness and compliance, using Excel and Arive LendWise to keep the company's financial and loan records accurate.</p></div></li>
-          <li><span class="dot"></span><div><h3>Mortgage Loan Processor</h3><div class="where">AJR Processing LLC · Self-employed · Jun 2025 – Jul 2026</div><p>Processed VA, FHA, and conventional loans for multiple lenders as an independent licensed processor, reviewing income, assets, and credit against Fannie Mae and Freddie Mac guidelines to deliver clean, underwriter ready files on tight timelines.</p></div></li>
-        </ul>
-      </div>
-
-      <div class="panel light span-4">
-        <div class="panel-head"><span class="label">Skills</span><span class="label">03</span></div>
-        <div class="tag-group"><span class="label">Modeling</span><div class="tags"><span class="tag">DCF</span><span class="tag">3-statement</span><span class="tag">FCF forecasting</span><span class="tag">WACC</span><span class="tag">Comps</span><span class="tag">Budget &amp; forecast</span><span class="tag">Variance analysis</span><span class="tag">Monte Carlo</span></div></div>
-        <div class="tag-group"><span class="label">Lending</span><div class="tags"><span class="tag">VA · FHA · Conv.</span><span class="tag">Agency guidelines</span><span class="tag">File audits</span></div></div>
-        <div class="tag-group"><span class="label">Software</span><div class="tags"><span class="tag">Excel</span><span class="tag">Power BI</span><span class="tag">SQL</span><span class="tag">Power Query</span><span class="tag">DAX</span><span class="tag">Python</span><span class="tag">PowerPoint</span><span class="tag">Arive LendWise</span></div></div>
-      </div>
-
-      <div class="panel span-8">
-        <div class="panel-head"><span class="label">Featured projects</span><span class="label"><span id="projCount">03</span> total</span></div>
-        <div class="slots" id="featured"></div>
-      </div>
-
-    </div>
-  </div>
+<section class="exp">
+  <h2 class="rv">Experience</h2>
+  <ol class="jobs3">
+    <li class="current rv"><span class="when">2025 – now</span><h3>Residential Mortgage Loan Officer</h3><p class="where">Utopia Mortgage LLC, full-time</p><p>Refinance specialist across VA, FHA and conventional loans: gathering borrower documents, pre-qualifying applicants and keeping files moving from application to closing.</p></li>
+    <li class="current rv"><span class="when">2023 – now</span><h3>Mortgage Operations &amp; Audit Specialist</h3><p class="where">Utopia Mortgage LLC, part-time</p><p>Payroll, finalizing funded loans and internal file audits for completeness and compliance, keeping the company's financial and loan records accurate in Excel and Arive LendWise.</p></li>
+    <li class="rv"><span class="when">2025 – 2026</span><h3>Mortgage Loan Processor</h3><p class="where">AJR Processing LLC, self-employed</p><p>Processed loans for multiple lenders as an independent licensed processor, checking income, assets and credit against Fannie Mae and Freddie Mac guidelines.</p></li>
+  </ol>
+  <p class="skills-line rv"><span>Skills</span> DCF, three-statement models, WACC, comps, budget and forecast, variance analysis, Monte Carlo. Excel, Power BI, SQL, Power Query, DAX, Python, Arive LendWise.</p>
 </section>
 
-<section class="cta-band">
-  <div class="pixels" data-n="60" style="left:auto;width:30%;opacity:.4"></div>
-  <div class="wrap">
-    <h2>Hiring an analyst?<br><em>Let's talk.</em></h2>
-    <div class="actions" style="margin:0">
-      <a class="btn lit" href="connect.html" data-key="c">Connect <kbd>C</kbd></a>
-      <a class="btn line" data-href="resume" target="_blank" rel="noopener">Download resume</a>
-    </div>
+<section class="cta">
+  <div class="rv">
+    <h2>Hiring an analyst?</h2>
+    <p>I'm open to FP&amp;A, energy and banking roles in Austin, hybrid or on-site.</p>
   </div>
+  <p class="cta-links rv"><a class="btn" href="connect.html">Send a message</a><a data-href="resume" target="_blank" rel="noopener">Download resume</a></p>
 </section>
 </main>
-<footer><div class="wrap"><span>&copy; <span id="yr"></span> <span data-cfg="name">Max Williams</span></span><span>Finance portfolio</span></div></footer>
+<footer class="foot"><span>&copy; <span id="yr"></span> <span data-cfg="name">Max Williams</span></span><span class="dots"><button data-secret="1" aria-label="dot"></button><button data-secret="2" aria-label="dot"></button><button data-secret="3" aria-label="dot"></button></span><a href="#top">Back to top</a></footer>
 </body>
 </html>

@@ -18,80 +18,57 @@
 <meta name="twitter:image" content="https://rileymax23.github.io/files/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=202612221721">
-<script src="assets/site.js?v=202612221721" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800;900&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=v3e">
+<script src="assets/site.js?v=v3e" defer></script>
 </head>
-<body class="dark">
-<header class="hud">
-  <div class="wrap">
-    <a class="mark" href="index.html"><i data-cfg="initials">MW</i><span data-cfg="name">Max Williams</span></a>
-    <nav class="tabs" aria-label="Main"><a class="tab" href="index.html"><em>01</em>Home</a><a class="tab" href="projects.html" aria-current="page"><em>02</em>Projects</a><a class="tab" href="connect.html"><em>03</em>Connect</a></nav>
-    <div class="hud-meta"><span class="live" data-cfg="status">Open to work</span><span class="hide-md" data-cfg="location">Austin, TX</span><span id="clock" class="hide-md"></span></div>
-  </div>
+<body id="top">
+<header class="top">
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="connect.html">Connect</a></nav>
+  <span class="status"><i></i><span data-cfg="status">Open to work</span></span>
 </header>
-
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span class="ticker-set">FP&amp;A<span>+</span>Valuation<span>+</span>Forecasting<span>+</span>DCF<span>+</span>Mortgage lending<span>+</span>Credit analysis<span>+</span>Excel modeling<span>+</span>Strategy<span>+</span></span></div></div>
 <main>
-<section class="page-head">
-  <div class="wrap">
-    <div><h1>Proj<em>e</em>cts</h1></div>
-    <div class="counter"><span id="pcur">01</span><small> / <span id="ptotal">03</span></small></div>
+<section class="page-title centered">
+  <h1 class="display">Projects</h1>
+  <nav class="jump" aria-label="On this page"><a href="#series">Clean energy series</a><a href="#upcoming">Next up</a><a href="#school">From school</a></nav>
+</section>
+
+<section class="group" id="series">
+  <header class="opener">
+    <p class="kicker">In progress</p>
+    <h2>Is clean energy the future of Texas?</h2>
+    <p class="lead">Four solo projects test the question with real market prices, company filings and power prices.</p>
+  </header>
+  <div class="viewer">
+    <div class="vbar">
+      <div class="vtabs" id="vtabs" role="tablist" aria-label="Clean energy projects"></div>
+      <div class="vnav"><button id="prev" data-key="arrowleft" aria-label="Previous project">Previous</button><span id="vcount" class="num">01 / 04</span><button id="next" data-key="arrowright" aria-label="Next project">Next</button></div>
+    </div>
+    <article class="vproj" id="vproj" role="tabpanel" aria-live="polite"></article>
   </div>
 </section>
 
-<nav class="jump" aria-label="Jump to section">
-  <span class="label">Jump to</span>
-  <a href="#series">Clean energy series</a>
-  <a href="#upcoming">Next up</a>
-  <a href="#school">From school</a>
-</nav>
+<section class="group band" id="upcoming">
+  <header class="opener">
+    <p class="kicker">Planned for 2027</p>
+    <h2>Next up: Austin transit series</h2>
+    <p class="lead">The same FP&amp;A toolkit applied to public transit: capital decisions, operating costs and long-term funding.</p>
+  </header>
+  <div class="pair" id="upcoming-list"></div>
+</section>
 
-<div class="wrap">
-  <section class="thesis" id="series">
-    <h2>Is clean energy the future of Texas?</h2>
-    <p>And can real data prove it? These projects test the question with real market prices, real company filings and real power prices.</p>
-  </section>
-  <div class="bay">
-    <aside>
-      <div class="col-label label"><span>Select project</span><span>← →</span></div>
-      <div id="plist"></div>
-      <div class="spec">
-        <div class="col-label label" style="margin-bottom:6px"><span>Details</span></div>
-        <div id="pspec"></div>
-      </div>
-    </aside>
+<section class="group" id="school">
+  <header class="opener">
+    <p class="kicker">Completed class work</p>
+    <h2>From school</h2>
+    <p class="lead">Two finance class projects, with the original files to download.</p>
+  </header>
+  <div class="pair" id="school-list"></div>
+</section>
 
-    <div class="center">
-      <div class="stage-top"><span class="label">Walkthrough</span><div class="pager"><button class="btn line sm" id="prev" data-key="arrowleft" aria-label="Previous project">← Prev</button><button class="btn line sm" id="next" data-key="arrowright" aria-label="Next project">Next →</button></div></div>
-      <div class="stage brackets" id="stage"></div>
-      <div class="detail">
-        <div class="detail-bar">
-          <h2 id="ptitle"></h2>
-          <a id="ytlink" class="yt-link label" target="_blank" rel="noopener" hidden>Watch on YouTube ↗</a>
-        </div>
-        <p id="psummary"></p>
-        <ul class="findings" id="pfind"></ul>
-      </div>
-    </div>
-
-    <aside>
-      <div class="side-block">
-        <div class="col-label label"><span>Files</span><span id="pcount"></span></div>
-        <div class="files" id="pfiles"></div>
-      </div>
-      <div class="side-block">
-        <div class="col-label label"><span>Tools used</span></div>
-        <div class="tags" id="ptools"></div>
-      </div>
-      <div class="side-block">
-        <a class="btn lit" href="connect.html" style="width:100%;justify-content:space-between">Ask about this project <span>→</span></a>
-      </div>
-    </aside>
-  </div>
-  <section class="upcoming" id="upcoming"></section>
-  <section class="upcoming" id="school"></section>
-</div>
+<p class="ask">Questions about a project? <a href="connect.html">Send me a message</a>.</p>
 </main>
-<footer><div class="wrap"><span>&copy; <span id="yr"></span> <span data-cfg="name">Max Williams</span></span><span>Finance portfolio</span></div></footer>
+<footer class="foot"><span>&copy; <span id="yr"></span> <span data-cfg="name">Max Williams</span></span><a href="#top">Back to top</a></footer>
 </body>
 </html>
