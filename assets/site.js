@@ -5,7 +5,7 @@ const CONFIG = {
   name: "Max Williams",                       // the name you go by
   legalName: "Riley Maxwell Williams",            // shown on the home page so it matches your resume
   initials: "MW",
-  headline: "Finance graduate building forecasts, valuations, and models across industries with impact.",
+  headline: "Finance graduate building forecasts, valuations, and models across humanity-focused industries.",
   location: "Austin, TX",
   timezone: "America/Chicago",
   status: "Open to work",
