@@ -464,6 +464,24 @@ function initProjects() {
     </article>`).join("");
 }
 
+/* ---------- about page: photo gallery ----------
+   Put each photo in files/photos/ and add a line here. Wide photos can take
+   two columns with wide: true. Captions are optional. */
+const PHOTOS = [
+  // { src: "files/photos/example.jpg", alt: "What the photo shows", caption: "Place, year", wide: false }
+];
+function initGallery() {
+  const g = $("#gallery"); if (!g) return;
+  reveals();
+  g.innerHTML = PHOTOS.length
+    ? PHOTOS.map(p => `<figure class="shot${p.wide ? " wide" : ""}"><img src="${p.src}" alt="${esc(p.alt || "")}" loading="lazy">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}</figure>`).join("")
+    : Array.from({ length: 6 }, (_, i) => `<figure class="shot empty"><span>Photo ${i + 1}</span></figure>`).join("");
+  // each photo fades up into place as it scrolls into view
+  if (!("IntersectionObserver" in window)) { $$(".shot").forEach(s => s.classList.add("in")); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+  $$(".shot").forEach(s => io.observe(s));
+}
+
 /* ---------- connect page ---------- */
 /* Messages are delivered by Web3Forms (free, 250/month). The access key is safe to be public. */
 const FORM_KEY = "9fa146f6-57ff-4cd2-b503-1874bb59cc08";
@@ -505,7 +523,7 @@ function initConnect() {
 
 document.addEventListener("DOMContentLoaded", () => {
   fillConfig(); headshots(); secrets(); ticker(); clock(); pixels(); copyButtons();
-  initHome(); initProjects(); initConnect();
+  initHome(); initProjects(); initConnect(); initGallery();
   shortcuts();
   const y = $("#yr"); if (y) y.textContent = new Date().getFullYear();
 });
