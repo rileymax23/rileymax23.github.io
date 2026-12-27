@@ -49,9 +49,7 @@ const PROJECTS = [
     tools: ["SQL Server", "Python", "Efficient frontier", "Sharpe ratio", "Beta", "Power BI"],
     video: "",
     media: [
-      { label: "Efficient frontier", src: "files/p01/frontier.jpg", href: "files/p01/frontier.jpg",
-        alt: "Efficient frontier of the eight clean energy stocks, with the S&P 500 to the left of the whole curve" },
-      { label: "Paper", href: "files/clean-energy-risk-return-paper.pdf",
+      { label: "Paper preview", href: "files/clean-energy-risk-return-paper.pdf",
         pages: ["files/p01/paper-1.jpg", "files/p01/paper-2.jpg", "files/p01/paper-3.jpg", "files/p01/paper-4.jpg", "files/p01/paper-5.jpg"] }
     ],
     files: [
@@ -430,7 +428,10 @@ function mediaPanel(p) {
       : `<a class="media-img" href="${m.href}" target="_blank" rel="noopener"><img src="${m.src}" alt="${esc(m.alt || m.label)}" loading="lazy"></a>`;
     return `<div class="mview" data-m="${i}"${i ? " hidden" : ""}>${body}</div>`;
   }).join("");
-  return `<div class="media"><div class="mtabs" role="group" aria-label="Preview">${tabs}</div><div class="mstage">${views}</div></div>`;
+  const bar = p.media.length > 1
+    ? `<div class="mtabs" role="group" aria-label="Preview">${tabs}</div>`
+    : `<div class="mtabs"><span class="mtab on">${esc(p.media[0].label)}</span></div>`;   // one view: a plain heading in the tab style
+  return `<div class="media">${bar}<div class="mstage">${views}</div></div>`;
 }
 function initMediaEvents(root) {
   root.addEventListener("click", e => {
