@@ -165,6 +165,24 @@ main:has(.cta) + .foot { padding-top: 40px; }
 .poster { position: relative; width: 100%; height: 100%; display: block; }
 .poster img { width: 100%; height: 100%; object-fit: cover; }
 .play { position: absolute; left: 14px; bottom: 14px; background: var(--paper); color: var(--ink); padding: 8px 14px; font-weight: 500; }
+/* project preview panel */
+.mtabs { display: flex; gap: 22px; margin-bottom: 12px; font-size: 15px; }
+.mtab { color: var(--muted); padding-bottom: 6px; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+.mtab:hover { color: var(--ink); }
+.mtab.on { color: var(--ink); border-bottom-color: var(--ink); }
+.mstage { aspect-ratio: 16 / 9; background: #EFE7D2; }
+.mview { height: 100%; animation: swapIn .4s var(--ease); }
+.mview[hidden] { display: none; }
+.media-img { display: block; height: 100%; cursor: zoom-in; }
+.media-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pager-view { display: flex; flex-direction: column; height: 100%; }
+.page-scroll { flex: 1; overflow-y: auto; background: #EFE7D2; padding: 16px; }
+.page-scroll img { width: 100%; display: block; box-shadow: 0 2px 10px rgba(35, 38, 27, .18); background: #fff; }
+.page-bar { display: flex; align-items: center; gap: 18px; padding: 10px 2px 0; font-size: 14px; }
+.page-bar button { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hair); }
+.page-bar button:hover { text-decoration-color: var(--ink); }
+.pg-count { color: var(--muted); }
+.page-bar a { margin-left: auto; font-weight: 500; }
 .facts { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 6px 18px; margin-top: 22px; font-size: 15px; }
 .facts dt { color: var(--muted); }
 .files { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 18px; font-weight: 500; }

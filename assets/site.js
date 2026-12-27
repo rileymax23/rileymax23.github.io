@@ -48,6 +48,12 @@ const PROJECTS = [
     ],
     tools: ["SQL Server", "Python", "Efficient frontier", "Sharpe ratio", "Beta", "Power BI"],
     video: "",
+    media: [
+      { label: "Efficient frontier", src: "files/p01/frontier.jpg", href: "files/p01/frontier.jpg",
+        alt: "Efficient frontier of the eight clean energy stocks, with the S&P 500 to the left of the whole curve" },
+      { label: "Paper", href: "files/clean-energy-risk-return-paper.pdf",
+        pages: ["files/p01/paper-1.jpg", "files/p01/paper-2.jpg", "files/p01/paper-3.jpg", "files/p01/paper-4.jpg", "files/p01/paper-5.jpg"] }
+    ],
     files: [
       { type: "PDF",  label: "Research paper",      url: "files/clean-energy-risk-return-paper.pdf" },
       { type: "PDF",  label: "Power BI dashboard",  url: "files/clean-energy-dashboard.pdf" },
@@ -412,6 +418,41 @@ function video(p) {
       <img src="${v.thumb}" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${v.thumbSmall}'}">
       <span class="play">Play walkthrough</span></button></div>`;
 }
+/* a project's preview panel: tabs for each view (images, or a paper shown page by page) */
+function mediaPanel(p) {
+  const tabs = p.media.map((m, i) => `<button class="mtab${i ? "" : " on"}" data-m="${i}" aria-pressed="${!i}">${esc(m.label)}</button>`).join("");
+  const views = p.media.map((m, i) => {
+    const body = m.pages
+      ? `<div class="pager-view" data-page="0">
+           <div class="page-scroll"><img src="${m.pages[0]}" alt="${esc(p.title)}, page 1 of ${m.pages.length}" data-pages='${JSON.stringify(m.pages)}'></div>
+           <div class="page-bar"><button class="pg-prev" aria-label="Previous page">Previous</button><span class="pg-count">Page 1 of ${m.pages.length}</span><button class="pg-next" aria-label="Next page">Next</button><a href="${m.href}" target="_blank" rel="noopener">Open full PDF</a></div>
+         </div>`
+      : `<a class="media-img" href="${m.href}" target="_blank" rel="noopener"><img src="${m.src}" alt="${esc(m.alt || m.label)}" loading="lazy"></a>`;
+    return `<div class="mview" data-m="${i}"${i ? " hidden" : ""}>${body}</div>`;
+  }).join("");
+  return `<div class="media"><div class="mtabs" role="group" aria-label="Preview">${tabs}</div><div class="mstage">${views}</div></div>`;
+}
+function initMediaEvents(root) {
+  root.addEventListener("click", e => {
+    const t = e.target.closest(".mtab");
+    if (t) {
+      const box = t.closest(".media");
+      $$(".mtab", box).forEach(b => { const on = b === t; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+      $$(".mview", box).forEach(v => v.hidden = v.dataset.m !== t.dataset.m);
+      return;
+    }
+    const nav = e.target.closest(".pg-prev, .pg-next");
+    if (nav) {
+      const view = nav.closest(".pager-view"), img = $("img", view), pages = JSON.parse(img.dataset.pages);
+      let n = +view.dataset.page + (nav.classList.contains("pg-next") ? 1 : -1);
+      n = (n + pages.length) % pages.length; view.dataset.page = n;
+      img.src = pages[n]; img.alt = img.alt.replace(/page \d+/, "page " + (n + 1));
+      $(".pg-count", view).textContent = `Page ${n + 1} of ${pages.length}`;
+      $(".page-scroll", view).scrollTop = 0;
+    }
+  });
+}
+
 function initProjects() {
   const tabs = $("#vtabs"); if (!tabs) return;
   tabs.innerHTML = PROJECTS.map((p, i) => `<button role="tab" data-id="${p.id}"><span class="num">${pad(i + 1)}</span>${esc(cleanCat(p.category))}</button>`).join("");
@@ -428,13 +469,14 @@ function initProjects() {
         <ul class="findings">${p.findings.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
       </div>
       <div class="vside">
-        ${video(p)}
+        ${p.media ? mediaPanel(p) : video(p)}
         ${facts([["Role", p.role], ["Status", p.status], ["Data", p.data], ["Delivers", p.deliverables], ["Tools", p.tools.join(", ")]])}
         ${fileLinks(p.files)}
       </div>`;
     panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
     return p;
   }
+  initMediaEvents(panel);
   const pick = id => { history.replaceState(null, "", "#" + id); show(id); };
   $$("button", tabs).forEach(b => b.addEventListener("click", () => pick(b.dataset.id)));
   const curIdx = () => Math.max(0, PROJECTS.findIndex(p => p.id === location.hash.slice(1)));
