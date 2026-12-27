@@ -31,24 +31,30 @@ const CONFIG = {
 const PROJECTS = [
   {
     id: "clean-energy-risk-return",
-    blurb: "Ten-year risk-adjusted returns for 10 clean energy equities against the S&P 500, with sector beta and CAPM cost of equity.",
+    blurb: "Ten years of risk-adjusted returns for eight clean energy stocks and two ETFs against the S&P 500, with an efficient frontier and a test of how the best mix performed in later years.",
     title: "Clean Energy Equities: Risk-Return Analysis",
     category: "01 · Market",
     year: "Dec 2026",
     role: "Solo build",
-    deliverables: "SQL database, Python notebook, Power BI page, video",
-    status: "In progress",
-    data: "10 years of daily stock prices; 10-year Treasury yields (FRED)",
-    feeds: "Beta and cost of equity → Project 02",
-    summary: "Did clean-energy stocks pay investors enough for the risk? Compares 10 clean-energy stocks and ETFs with the S&P 500 over 10 years, finds the mix with the best return for the risk taken, and estimates the sector's beta and cost of equity used to value Canadian Solar in Project 02.",
+    deliverables: "Research paper, Power BI dashboard, SQL Server database, Python scripts, results tables",
+    status: "Draft; final numbers after the Dec 31, 2026 close",
+    data: "Daily prices from Yahoo Finance for 8 stocks, 2 ETFs and SPY, January 2017 to December 2026 with dividends; 3-month T-bill yields from FRED (DTB3)",
+    feeds: "Peer-group betas and cost of equity → Project 02",
+    summary: "Did clean energy stocks pay investors enough for the risk? Compares eight clean energy stocks and two sector ETFs with the S&P 500 over 120 months (2017–2026), builds an efficient frontier from the eight stocks, and tests whether the best mix still performs well in the years after it was picked.",
     findings: [
-      "Ten years of real daily prices loaded into SQL and queried into monthly and yearly returns",
-      "Python calculates return, volatility, Sharpe ratio and beta for each stock, then finds the best-balanced mix",
-      "CAPM cost of equity for the clean-energy sector, with a Power BI page comparing everything to the S&P 500"
+      "No stock or fund beat the S&P 500 on Sharpe ratio (SPY 0.80; the closest was Enphase at 0.70), and four of the eight stocks fell more than 90% from their highs",
+      "The best mix, picked with hindsight, only tied the S&P 500 (0.81 vs. 0.80) with more than twice the volatility. A mix picked on 2017–2021 data lost 9.9% a year from 2022 to 2026 while the S&P 500 gained 10.7%",
+      "Equipment makers moved more than the market (betas 1.33 to 1.62) and power plant owners less (0.46 to 0.72), with Sunrun the outlier at 2.29"
     ],
-    tools: ["SQL", "Python", "CAPM", "Sharpe ratio", "Power BI"],
+    tools: ["SQL Server", "Python", "Efficient frontier", "Sharpe ratio", "Beta", "Power BI"],
     video: "",
-    files: []
+    files: [
+      { type: "PDF",  label: "Research paper",      url: "files/clean-energy-risk-return-paper.pdf" },
+      { type: "PDF",  label: "Power BI dashboard",  url: "files/clean-energy-dashboard.pdf" },
+      { type: "XLSX", label: "Results tables",      url: "files/clean-energy-results-tables.xlsx" },
+      { type: "SQL",  label: "SQL Server queries",  url: "files/clean-energy-sql-queries.sql" },
+      { type: "ZIP",  label: "Python scripts",      url: "files/clean-energy-python-code.zip" }
+    ]
   },
   {
     id: "canadian-solar-valuation",
