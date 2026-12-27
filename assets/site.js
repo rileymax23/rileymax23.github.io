@@ -435,7 +435,7 @@ function mediaPanel(p) {
 }
 function initMediaEvents(root) {
   root.addEventListener("click", e => {
-    const t = e.target.closest(".mtab");
+    const t = e.target.closest("button.mtab[data-m]");   // only real tabs switch views; the single heading does nothing
     if (t) {
       const box = t.closest(".media");
       $$(".mtab", box).forEach(b => { const on = b === t; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
